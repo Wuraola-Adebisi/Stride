@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { CookieNotice } from "@/components/cookie-notice";
 
 export const metadata: Metadata = {
   title: {
@@ -8,7 +9,6 @@ export const metadata: Metadata = {
   },
   description:
     "A more considered way to prepare for your next physical goal. Personalised training, nutrition and progress guidance built around you.",
-  metadataBase: new URL("https://stride.fit"),
   openGraph: {
     title: "Stride — Prepare for what moves you",
     description:
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>{children}<CookieNotice /></body>
     </html>
   );
 }
