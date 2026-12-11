@@ -2,32 +2,38 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Check, ChevronDown, CircleHelp, Dumbbell, Footprints, Heart, ShieldCheck, Sparkles, Timer, Waves } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Dumbbell, Footprints, Heart, ShieldCheck, Waves } from "lucide-react";
+import type { Assessment, Goal, Experience } from "@/lib/plan";
 
-const goalOptions = [
-  { id: "running", title: "Run my first race", description: "5K, 10K, half marathon or marathon", icon: Footprints },
-  { id: "strength", title: "Build strength", description: "Get stronger and improve body composition", icon: Dumbbell },
-  { id: "boxing", title: "Prepare for combat sport", description: "Boxing, kickboxing or martial arts", icon: Waves },
-  { id: "performance", title: "Improve performance", description: "Train smarter for an existing sport", icon: Heart },
+const goals: { id: Goal; title: string; description: string; icon: typeof Footprints; focuses: { value: string; label: string }[] }[] = [
+  { id: "running", title: "Run a race", description: "Build towards a 5K, 10K, half marathon or marathon", icon: Footprints, focuses: [{value:"first 5K",label:"First 5K"},{value:"first 10K",label:"First 10K"},{value:"half marathon",label:"Half marathon"},{value:"marathon",label:"Marathon"},{value:"ironman or triathlon",label:"Triathlon / Ironman"}] },
+  { id: "strength", title: "Build strength", description: "Get stronger, improve fitness or change body composition", icon: Dumbbell, focuses: [{value:"general strength",label:"General strength"},{value:"muscle development",label:"Build muscle"},{value:"body recomposition",label:"Body recomposition"},{value:"general fitness",label:"General fitness"}] },
+  { id: "boxing", title: "Prepare for combat sport", description: "Develop skills and conditioning for boxing or martial arts", icon: Waves, focuses: [{value:"boxing",label:"Boxing"},{value:"kickboxing",label:"Kickboxing"},{value:"martial arts",label:"Martial arts"},{value:"first bout",label:"First competition"}] },
+  { id: "performance", title: "Improve sports performance", description: "Prepare for a sport or improve a measurable outcome", icon: Heart, focuses: [{value:"football",label:"Football / soccer"},{value:"basketball",label:"Basketball"},{value:"cycling",label:"Cycling"},{value:"swimming",label:"Swimming"},{value:"other sport",label:"Another sport"}] },
 ];
 
-const experienceOptions = [
-  { id: "new", title: "I'm starting from scratch", description: "Little or no consistent training experience" },
-  { id: "some", title: "I have some experience", description: "I train occasionally or know the basics" },
-  { id: "regular", title: "I train regularly", description: "I have a routine and want more structure" },
-  { id: "advanced", title: "I'm experienced", description: "I want to improve specific performance outcomes" },
+const experienceOptions: {id: Experience; title: string; description: string}[] = [
+  { id: "new", title: "Starting from scratch", description: "Little or no consistent training experience" },
+  { id: "some", title: "Some experience", description: "I train occasionally or know the basics" },
+  { id: "regular", title: "Training regularly", description: "I have a routine and want more structure" },
+  { id: "advanced", title: "Experienced", description: "I have a training history and specific performance goals" },
 ];
+
+const initial = { goal: "running" as Goal, experience: "new" as Experience, availability: "3-4", targetDate: "", focus: "first 5K", sessionLength: "30-45", equipment: "basic", readiness: "clear" as "clear" | "review", readinessNote: "" };
 
 export default function StartPage() {
-  const [goal, setGoal] = useState("running");
-  const [experience, setExperience] = useState("new");
-  const [time, setTime] = useState("3-4");
-  const [target, setTarget] = useState("");
+  const [data, setData] = useState(initial);
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
+  const selectedGoal = goals.find((item) => item.id === data.goal)!;
+  const selectedExperience = experienceOptions.find((item) => item.id === data.experience)!;
+  const update = <K extends keyof typeof initial>(key: K, value: (typeof initial)[K]) => setData((current) => ({ ...current, [key]: value }));
 
-  const selectedGoal = goalOptions.find((item) => item.id === goal)!;
-  const selectedExperience = experienceOptions.find((item) => item.id === experience)!;
+  function submit() {
+    const assessment: Assessment = { ...data };
+    localStorage.setItem("stride-assessment", JSON.stringify(assessment));
+    setSubmitted(true);
+  }
 
   return (
     <main className="min-h-screen bg-[#f7f8f3]">
@@ -36,51 +42,31 @@ export default function StartPage() {
         <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[#718071] hover:text-[#17231f]"><ArrowLeft size={14}/> Back to home</Link>
       </header>
 
-      <div className="shell grid max-w-[1060px] gap-10 pb-20 pt-8 lg:grid-cols-[.72fr_1.28fr] lg:gap-16 lg:pt-14">
+      <div className="shell grid max-w-[1080px] gap-10 pb-20 pt-8 lg:grid-cols-[.72fr_1.28fr] lg:gap-16 lg:pt-14">
         <aside className="lg:sticky lg:top-12 lg:h-fit">
           <p className="eyebrow text-[#718071]">YOUR STARTING POINT</p>
           <h1 className="display mt-5 text-[48px] font-semibold md:text-[58px]">Let's make a plan that fits.</h1>
-          <p className="mt-6 max-w-[340px] text-sm leading-7 text-[#69756e]">A useful plan starts with understanding you. Tell us a little about your goal and where you're starting from.</p>
-          <div className="mt-10 flex items-center gap-3">
-            {[1,2,3].map((item)=><span key={item} className={`h-1.5 flex-1 rounded-full ${step >= item ? "bg-[#315b45]" : "bg-[#e1e7dc]"}`}/>)}
-          </div>
-          <p className="mt-3 text-[11px] font-medium text-[#89948c]">STEP {step} OF 3</p>
+          <p className="mt-6 max-w-[340px] text-sm leading-7 text-[#69756e]">The right preparation depends on your goal, experience, schedule and readiness. Start with the details that shape your training.</p>
+          <div className="mt-10 flex items-center gap-3">{[1,2,3,4].map((item)=><span key={item} className={`h-1.5 flex-1 rounded-full ${step >= item ? "bg-[#315b45]" : "bg-[#e1e7dc]"}`}/>)}</div>
+          <p className="mt-3 text-[11px] font-medium text-[#89948c]">STEP {step} OF 4</p>
           <div className="mt-10 hidden rounded-2xl border border-[#e1e7dc] bg-white p-5 lg:block">
-            <div className="flex items-center gap-2 text-xs font-semibold"><ShieldCheck size={16} className="text-[#55745e]"/> Your information stays yours</div>
-            <p className="mt-2 text-xs leading-5 text-[#89948c]">This early experience uses sample programme logic. It does not provide medical assessment or replace a qualified coach.</p>
+            <div className="flex items-center gap-2 text-xs font-semibold"><ShieldCheck size={16} className="text-[#55745e]"/> Readiness comes first</div>
+            <p className="mt-2 text-xs leading-5 text-[#89948c]">Stride does not diagnose conditions or provide medical clearance. Your answers stay in this browser on this device.</p>
           </div>
         </aside>
 
         <section className="rounded-[26px] border border-[#e4e9e0] bg-white p-6 shadow-[0_20px_70px_rgba(35,62,45,.06)] sm:p-9">
-          {!submitted ? (
-            <>
-              {step === 1 && <div><p className="eyebrow text-[#8a968d]">FIRST, THE GOAL</p><h2 className="mt-3 text-2xl font-semibold tracking-tight">What are you working towards?</h2><p className="mt-2 text-sm text-[#89948c]">Choose the goal that best describes what you want to achieve.</p><div className="mt-7 grid gap-3 sm:grid-cols-2">{goalOptions.map(({id,title,description,icon:Icon})=><button key={id} onClick={()=>setGoal(id)} className={`rounded-2xl border p-5 text-left transition ${goal===id ? "border-[#315b45] bg-[#f2f6ed] ring-1 ring-[#315b45]" : "border-[#e8ece5] hover:border-[#b9c7b7]"}`}><div className="flex items-center justify-between"><Icon size={20} className={goal===id ? "text-[#315b45]" : "text-[#89948c]"}/><span className={`grid h-5 w-5 place-items-center rounded-full border ${goal===id ? "border-[#315b45] bg-[#315b45] text-white" : "border-[#d9e0d6]"}`}>{goal===id && <Check size={12}/>}</span></div><p className="mt-6 text-[14px] font-semibold">{title}</p><p className="mt-1 text-[11px] leading-5 text-[#89948c]">{description}</p></button>)}</div></div>}
+          {!submitted ? <>
+            {step === 1 && <div><p className="eyebrow text-[#8a968d]">THE OUTCOME</p><h2 className="mt-3 text-2xl font-semibold tracking-tight">What are you working towards?</h2><p className="mt-2 text-sm text-[#89948c]">Choose the closest match. You can refine the details below.</p><div className="mt-7 grid gap-3 sm:grid-cols-2">{goals.map(({id,title,description,icon:Icon})=><button type="button" key={id} onClick={()=>{update("goal",id);update("focus",goals.find(g=>g.id===id)!.focuses[0].value)}} className={`rounded-2xl border p-5 text-left transition ${data.goal===id ? "border-[#315b45] bg-[#f2f6ed] ring-1 ring-[#315b45]" : "border-[#e8ece5] hover:border-[#b9c7b7]"}`}><div className="flex items-center justify-between"><Icon size={20} className={data.goal===id ? "text-[#315b45]" : "text-[#89948c]"}/><span className={`grid h-5 w-5 place-items-center rounded-full border ${data.goal===id ? "border-[#315b45] bg-[#315b45] text-white" : "border-[#d9e0d6]"}`}>{data.goal===id && <Check size={12}/>}</span></div><p className="mt-6 text-[14px] font-semibold">{title}</p><p className="mt-1 text-[11px] leading-5 text-[#89948c]">{description}</p></button>)}</div><div className="mt-7"><label htmlFor="focus" className="text-sm font-semibold">Your specific goal</label><div className="relative mt-3"><select id="focus" value={data.focus} onChange={e=>update("focus",e.target.value)} className="w-full appearance-none rounded-xl border border-[#e2e8df] bg-white px-4 py-4 pr-10 text-sm outline-none focus:border-[#315b45]">{selectedGoal.focuses.map(f=><option key={f.value} value={f.value}>{f.label}</option>)}</select><ChevronDown size={17} className="pointer-events-none absolute right-4 top-4 text-[#89948c]"/></div></div></div>}
 
-              {step === 2 && <div><p className="eyebrow text-[#8a968d]">YOUR EXPERIENCE</p><h2 className="mt-3 text-2xl font-semibold tracking-tight">Where are you starting from?</h2><p className="mt-2 text-sm text-[#89948c]">There is no right answer. This helps us set a sensible starting point.</p><div className="mt-7 space-y-3">{experienceOptions.map(({id,title,description})=><button key={id} onClick={()=>setExperience(id)} className={`flex w-full items-center justify-between rounded-2xl border p-5 text-left transition ${experience===id ? "border-[#315b45] bg-[#f2f6ed] ring-1 ring-[#315b45]" : "border-[#e8ece5] hover:border-[#b9c7b7]"}`}><span><span className="block text-sm font-semibold">{title}</span><span className="mt-1 block text-xs text-[#89948c]">{description}</span></span><span className={`grid h-5 w-5 place-items-center rounded-full border ${experience===id ? "border-[#315b45] bg-[#315b45] text-white" : "border-[#d9e0d6]"}`}>{experience===id && <Check size={12}/>}</span></button>)}</div></div>}
+            {step === 2 && <div><p className="eyebrow text-[#8a968d]">YOUR BASELINE</p><h2 className="mt-3 text-2xl font-semibold tracking-tight">Where are you starting from?</h2><p className="mt-2 text-sm text-[#89948c]">Be realistic. Your starting point matters more than where you think you should be.</p><div className="mt-7 space-y-3">{experienceOptions.map(({id,title,description})=><button type="button" key={id} onClick={()=>update("experience",id)} className={`flex w-full items-center justify-between rounded-2xl border p-5 text-left transition ${data.experience===id ? "border-[#315b45] bg-[#f2f6ed] ring-1 ring-[#315b45]" : "border-[#e8ece5] hover:border-[#b9c7b7]"}`}><span><span className="block text-sm font-semibold">{title}</span><span className="mt-1 block text-xs text-[#89948c]">{description}</span></span><span className={`grid h-5 w-5 place-items-center rounded-full border ${data.experience===id ? "border-[#315b45] bg-[#315b45] text-white" : "border-[#d9e0d6]"}`}>{data.experience===id && <Check size={12}/>}</span></button>)}</div><div className="mt-7 grid gap-5 sm:grid-cols-2"><div><label htmlFor="session" className="text-sm font-semibold">Time per session</label><select id="session" value={data.sessionLength} onChange={e=>update("sessionLength",e.target.value)} className="mt-3 w-full rounded-xl border border-[#e2e8df] bg-white px-4 py-4 text-sm"><option value="under 30">Under 30 minutes</option><option value="30-45">30–45 minutes</option><option value="45-60">45–60 minutes</option><option value="60+">Over 60 minutes</option></select></div><div><label htmlFor="equipment" className="text-sm font-semibold">Equipment access</label><select id="equipment" value={data.equipment} onChange={e=>update("equipment",e.target.value)} className="mt-3 w-full rounded-xl border border-[#e2e8df] bg-white px-4 py-4 text-sm"><option value="none">No equipment</option><option value="basic">Basic equipment</option><option value="gym">Full gym access</option><option value="club">Sports club / coached facility</option></select></div></div></div>}
 
-              {step === 3 && <div><p className="eyebrow text-[#8a968d]">MAKE IT REALISTIC</p><h2 className="mt-3 text-2xl font-semibold tracking-tight">What can your week look like?</h2><p className="mt-2 text-sm text-[#89948c]">A plan should work with your life, not compete with it.</p><div className="mt-8"><label className="text-sm font-semibold" htmlFor="availability">Days available to train each week</label><div className="relative mt-3"><select id="availability" value={time} onChange={(e)=>setTime(e.target.value)} className="w-full appearance-none rounded-xl border border-[#e2e8df] bg-white px-4 py-4 text-sm outline-none focus:border-[#315b45]"><option value="1-2">1–2 days</option><option value="3-4">3–4 days</option><option value="5-6">5–6 days</option><option value="7">Every day (with recovery planned)</option></select><ChevronDown size={17} className="pointer-events-none absolute right-4 top-4 text-[#89948c]"/></div></div><div className="mt-7"><label className="text-sm font-semibold" htmlFor="target">Do you have a target date? <span className="font-normal text-[#89948c]">Optional</span></label><input id="target" type="date" value={target} onChange={(e)=>setTarget(e.target.value)} className="mt-3 w-full rounded-xl border border-[#e2e8df] bg-white px-4 py-4 text-sm outline-none focus:border-[#315b45]"/></div><div className="mt-7 rounded-xl bg-[#f5f7f1] p-4 text-xs leading-6 text-[#748078]"><CircleHelp size={15} className="mb-2 text-[#55745e]"/> We'll ask about health considerations, injuries, equipment, nutrition and other details before recommending a real training programme.</div></div>}
+            {step === 3 && <div><p className="eyebrow text-[#8a968d]">YOUR WEEK</p><h2 className="mt-3 text-2xl font-semibold tracking-tight">What can your week support?</h2><p className="mt-2 text-sm text-[#89948c]">Training availability includes the time you can consistently protect, not your most ambitious week.</p><div className="mt-8"><label htmlFor="availability" className="text-sm font-semibold">Days available to train</label><select id="availability" value={data.availability} onChange={e=>update("availability",e.target.value)} className="mt-3 w-full rounded-xl border border-[#e2e8df] bg-white px-4 py-4 text-sm"><option value="1-2">1–2 days</option><option value="3-4">3–4 days</option><option value="5-6">5–6 days</option><option value="7">Every day (recovery must be planned)</option></select></div><div className="mt-7"><label htmlFor="target" className="text-sm font-semibold">Target date <span className="font-normal text-[#89948c]">Optional</span></label><input id="target" type="date" min={new Date().toISOString().split("T")[0]} value={data.targetDate} onChange={e=>update("targetDate",e.target.value)} className="mt-3 w-full rounded-xl border border-[#e2e8df] bg-white px-4 py-4 text-sm outline-none focus:border-[#315b45]"/></div><div className="mt-7 rounded-xl bg-[#f5f7f1] p-4 text-xs leading-6 text-[#748078]">A target date does not guarantee that a goal is achievable in the time available. Training timelines must account for your baseline, recovery and the demands of the event.</div></div>}
 
-              <div className="mt-10 flex items-center justify-between border-t border-[#edf0e9] pt-6">
-                <button onClick={()=>setStep((s)=>Math.max(1,s-1))} disabled={step===1} className="text-sm font-semibold text-[#718071] disabled:opacity-30">Back</button>
-                <button onClick={()=>step<3 ? setStep((s)=>s+1) : setSubmitted(true)} className="inline-flex items-center gap-2 rounded-full bg-[#244c3b] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#183b2c]">{step===3 ? "Review my starting point" : "Continue"} <ArrowRight size={16}/></button>
-              </div>
-            </>
-          ) : (
-            <div className="py-4">
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#eff5dc] text-[#557047]"><Sparkles size={22}/></div>
-              <p className="eyebrow mt-7 text-[#8a968d]">YOUR STARTING POINT</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight">A direction to build on.</h2>
-              <p className="mt-3 max-w-md text-sm leading-7 text-[#77827a]">We've captured your initial preferences. This is a product prototype, so the next step uses an illustrative programme rather than a medically assessed training prescription.</p>
-              <div className="mt-8 space-y-3 rounded-2xl bg-[#f5f7f1] p-5">
-                <div className="flex justify-between gap-4 text-sm"><span className="text-[#89948c]">Your goal</span><strong>{selectedGoal.title}</strong></div>
-                <div className="flex justify-between gap-4 text-sm"><span className="text-[#89948c]">Experience</span><strong>{selectedExperience.title}</strong></div>
-                <div className="flex justify-between gap-4 text-sm"><span className="text-[#89948c]">Training days</span><strong>{time} days / week</strong></div>
-                <div className="flex justify-between gap-4 text-sm"><span className="text-[#89948c]">Target date</span><strong>{target || "Not set"}</strong></div>
-              </div>
-              {goal === "running" ? <Link href="/app/plan" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#244c3b] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#183b2c]">Explore an example running plan <ArrowRight size={16}/></Link> : <p className="mt-8 rounded-xl bg-[#f5f7f1] p-4 text-xs leading-6 text-[#748078]">A goal-specific programme preview for this category is part of the next build stage. We have not generated a generic plan that could misrepresent the preparation required.</p>}
-              <p className="mt-5 text-[11px] text-[#89948c]">Your answers are currently held in this browser session only and are not saved to an account.</p>
-            </div>
-          )}
+            {step === 4 && <div><p className="eyebrow text-[#8a968d]">READINESS CHECK</p><h2 className="mt-3 text-2xl font-semibold tracking-tight">Anything that should change how you train?</h2><p className="mt-2 text-sm leading-6 text-[#89948c]">This is a precautionary check, not a medical assessment. If you are unsure, choose the second option.</p><div className="mt-7 space-y-3"><button type="button" onClick={()=>{update("readiness","clear");update("readinessNote","")}} className={`w-full rounded-2xl border p-5 text-left ${data.readiness==="clear" ? "border-[#315b45] bg-[#f2f6ed] ring-1 ring-[#315b45]" : "border-[#e8ece5]"}`}><span className="block text-sm font-semibold">No known concern affecting exercise</span><span className="mt-1 block text-xs text-[#89948c]">I am not currently aware of an injury, symptom or health concern that limits exercise.</span></button><button type="button" onClick={()=>update("readiness","review")} className={`w-full rounded-2xl border p-5 text-left ${data.readiness==="review" ? "border-[#a56b36] bg-[#fbf6ef] ring-1 ring-[#a56b36]" : "border-[#e8ece5]"}`}><span className="block text-sm font-semibold">I have a concern or I am not sure</span><span className="mt-1 block text-xs text-[#89948c]">An injury, pain, ongoing condition, concerning symptom, recent surgery or uncertainty may affect exercise.</span></button></div>{data.readiness==="review" && <div className="mt-6"><label htmlFor="readinessNote" className="text-sm font-semibold">Anything you want to note? <span className="font-normal text-[#89948c]">Optional</span></label><textarea id="readinessNote" value={data.readinessNote} onChange={e=>update("readinessNote",e.target.value)} rows={3} placeholder="Share only what you are comfortable recording." className="mt-3 w-full rounded-xl border border-[#e2e8df] px-4 py-3 text-sm outline-none focus:border-[#315b45]"/></div>}<div className="mt-6 rounded-xl bg-[#f5f7f1] p-4 text-xs leading-6 text-[#748078]">If you have chest pain, fainting, unusual breathlessness or another urgent symptom, do not start exercising; seek appropriate medical care. If you have a health condition, injury or are unsure about exercise safety, speak with a qualified healthcare professional before beginning.</div></div>}
+
+            <div className="mt-10 flex items-center justify-between border-t border-[#edf0e9] pt-6"><button type="button" onClick={()=>setStep(s=>Math.max(1,s-1))} disabled={step===1} className="text-sm font-semibold text-[#718071] disabled:opacity-30">Back</button><button type="button" onClick={()=>step<4 ? setStep(s=>s+1) : submit()} className="inline-flex items-center gap-2 rounded-full bg-[#244c3b] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#183b2c]">{step===4 ? "Review my starting point" : "Continue"} <ArrowRight size={16}/></button></div>
+          </> : <div className="py-4"><div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#eff5dc] text-[#557047]"><Check size={22}/></div><p className="eyebrow mt-7 text-[#8a968d]">YOUR STARTING POINT</p><h2 className="mt-3 text-3xl font-semibold tracking-tight">A clearer direction.</h2><p className="mt-3 max-w-md text-sm leading-7 text-[#77827a]">Your assessment has been saved in this browser. It gives Stride a starting structure; it is not a medical assessment or a fully individualised training prescription.</p><div className="mt-8 space-y-3 rounded-2xl bg-[#f5f7f1] p-5">{[["Goal",selectedGoal.title+" · "+data.focus],["Experience",selectedExperience.title],["Training days",data.availability+" days / week"],["Session length",data.sessionLength+" minutes"],["Equipment",data.equipment],["Target date",data.targetDate || "Not set"],["Readiness",data.readiness==="clear" ? "No concern reported" : "Professional review recommended"]].map(([label,value])=><div key={label} className="flex justify-between gap-4 text-sm"><span className="text-[#89948c]">{label}</span><strong className="text-right">{value}</strong></div>)}</div>{data.readiness==="review" ? <div className="mt-7 rounded-xl border border-[#ead8c3] bg-[#fbf6ef] p-5"><p className="text-sm font-semibold text-[#80552d]">Pause before starting a programme</p><p className="mt-2 text-xs leading-6 text-[#876d50]">Based on your answer, Stride will not present a training schedule as ready to follow. Discuss exercise suitability with an appropriate healthcare professional first.</p></div> : <Link href="/app/plan" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#244c3b] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#183b2c]">View my training structure <ArrowRight size={16}/></Link>}<button type="button" onClick={()=>{setSubmitted(false);setStep(1)}} className="ml-4 mt-8 text-sm font-semibold text-[#718071]">Edit answers</button><p className="mt-5 text-[11px] text-[#89948c]">Stored locally in this browser only. No account or cloud sync is configured.</p></div>}
         </section>
       </div>
     </main>
