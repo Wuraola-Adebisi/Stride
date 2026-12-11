@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-export const metadata = { title: "Privacy Notice", description: "How Stride handles information in this product prototype." };
+export const metadata = { title: "Privacy Notice", description: "How Stride handles information in this product prototype.", alternates: { canonical: "/privacy" } };
 
 export default function PrivacyPage() {
   return (
