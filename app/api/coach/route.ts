@@ -47,8 +47,10 @@ export async function POST(request: Request) {
     .map(([key, value]) => key + ": " + String(value).slice(0, 120))
     .join("\n");
 
-  const athleteProfile = sanitiseAthleteProfile(body.profile);
-  const profileContext = Object.entries(athleteProfile).filter(([, value]) => value).map(([key, value]) => key + ": " + value).join("\n");
+  const athleteProfile = body.profile && typeof body.profile === "object" ? sanitiseAthleteProfile(body.profile) : null;
+  const profileContext = athleteProfile
+    ? Object.entries(athleteProfile).filter(([, value]) => value).map(([key, value]) => key + ": " + value).join("\n")
+    : "";
 
   const progress = Array.isArray(body.progress) ? body.progress.slice(0, 14) : [];
   const safeProgress = progress.filter((entry) => entry && typeof entry.date === "string" && typeof entry.activity === "string" && Number.isFinite(entry.durationMinutes) && Number.isFinite(entry.effort) && typeof entry.discomfort === "boolean").map((entry) => ({ date: entry.date.slice(0, 10), activity: entry.activity.slice(0, 80), durationMinutes: Math.max(0, Math.min(600, entry.durationMinutes)), effort: Math.max(1, Math.min(10, entry.effort)), notes: typeof entry.notes === "string" ? entry.notes.slice(0, 160) : "", discomfort: entry.discomfort }));
