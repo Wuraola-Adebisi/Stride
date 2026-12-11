@@ -23,7 +23,7 @@ Stride is a global fitness preparation platform for people pursuing meaningful p
 - Food search backed by a small built-in reference catalogue with illustrative nutrient estimates.
 - Training log for completed sessions, duration, perceived effort, notes and discomfort flags.
 - Weekly review summarising sessions, recorded minutes, average effort and changes in recorded duration.
-- AI coach can use the optional athlete profile and up to 14 recent training records as additional user-reported context.
+- Guided coach responses can take the optional athlete profile and up to 14 recent training records into account as additional user-reported context.
 - Assessment, athlete profile and training log data are currently stored in browser local storage. They are not synced to an account or database.
 
 ## Current integrations
@@ -34,7 +34,6 @@ Stride currently runs without external API keys. The coach selects built-in educ
 
 ```bash
 npm install
-cp .env.example .env.local
 npm run dev
 ```
 
