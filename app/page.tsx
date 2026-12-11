@@ -1,4 +1,11 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Fitness preparation, made personal",
+  description: "Prepare for your first 5K, a major endurance event, combat sports or a stronger version of yourself. Build a clear plan around your starting point.",
+  alternates: { canonical: "/" },
+};
 import { ArrowDownRight, ArrowRight, Check, CirclePlay, Dumbbell, HeartPulse, MoveUpRight, ShieldCheck, Sparkles, Timer, Waves } from "lucide-react";
 
 const goals = [
