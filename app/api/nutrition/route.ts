@@ -6,6 +6,7 @@ type FoodRecord = { id: string; name: string; aliases: string[]; serving: string
 const FOODS: FoodRecord[] = [
   { id: "food-001", name: "Boiled egg", aliases: ["egg", "eggs"], serving: "1 large egg (about 50 g)", energy: 155, protein: 12.6, carbohydrate: 1.1, fat: 10.6 },
   { id: "food-002", name: "Cooked white rice", aliases: ["white rice", "rice"], serving: "100 g cooked", energy: 130, protein: 2.7, carbohydrate: 28.2, fat: 0.3 },
+  { id: "food-017", name: "Cooked brown rice", aliases: ["brown rice"], serving: "100 g cooked", energy: 123, protein: 2.7, carbohydrate: 25.6, fat: 1 },
   { id: "food-003", name: "Boiled plantain", aliases: ["plantain", "cooked plantain"], serving: "100 g cooked", energy: 116, protein: 0.8, carbohydrate: 31.2, fat: 0.2 },
   { id: "food-004", name: "Boiled yam", aliases: ["yam", "cooked yam"], serving: "100 g cooked", energy: 116, protein: 1.5, carbohydrate: 27.5, fat: 0.1 },
   { id: "food-005", name: "Cooked beans", aliases: ["beans", "black-eyed peas", "ewa"], serving: "100 g cooked", energy: 116, protein: 7.7, carbohydrate: 20.8, fat: 0.5 },
