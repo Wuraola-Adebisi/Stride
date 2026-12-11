@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { WorkspaceNav } from "@/components/workspace-nav";
 
 export const metadata: Metadata = {
   robots: {
@@ -9,5 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default function AppWorkspaceLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return children;
+  return (
+    <>
+      <WorkspaceNav />
+      {children}
+    </>
+  );
 }
