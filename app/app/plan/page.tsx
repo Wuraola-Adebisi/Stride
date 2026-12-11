@@ -33,6 +33,8 @@ export default function PlanPage() {
       <div className="shell max-w-[980px] pb-20 pt-12">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="eyebrow text-[#718071]">YOUR TRAINING STRUCTURE</p><h1 className="display mt-4 text-5xl font-semibold md:text-[62px]">{programme.title}.</h1><p className="mt-4 text-sm text-[#77827a]">{assessment.focus} · {assessment.experience} experience · {assessment.availability} days available</p></div><span className="w-fit rounded-full bg-[#eff5dc] px-4 py-2 text-[11px] font-bold text-[#557047]">STARTING STRUCTURE</span></div>
 
+        <div className="mt-5"><Link href="/app/sport-guide" className="inline-flex items-center gap-2 text-xs font-semibold text-[#315b45] hover:text-[#17231f]">Understand the demands of your sport <ArrowRight size={14}/></Link></div>
+
         <div className="mt-9 grid gap-3 sm:grid-cols-3">
           <div className="rounded-2xl border border-[#e4e9e0] bg-white p-5"><CalendarDays size={18} className="text-[#55745e]"/><p className="mt-4 text-2xl font-semibold">{assessment.availability}</p><p className="mt-1 text-sm font-semibold">Available days</p><p className="mt-1 text-xs text-[#89948c]">Per week</p></div>
           <div className="rounded-2xl border border-[#e4e9e0] bg-white p-5"><Clock3 size={18} className="text-[#55745e]"/><p className="mt-4 text-2xl font-semibold">{assessment.sessionLength}</p><p className="mt-1 text-sm font-semibold">Session window</p><p className="mt-1 text-xs text-[#89948c]">Minutes available</p></div>
