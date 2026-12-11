@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 type ChatMessage = { role: "user" | "model"; content: string };
+type ProgressLog = { date: string; activity: string; durationMinutes: number; effort: number; notes?: string; discomfort: boolean };
 
 const SYSTEM_INSTRUCTION = [
   "You are Stride, a careful fitness education and preparation assistant.",
@@ -15,6 +16,7 @@ const SYSTEM_INSTRUCTION = [
   "For chest pain, fainting, severe or unusual breathlessness, suspected concussion, or other urgent symptoms, advise stopping exercise and seeking urgent medical care.",
   "For injuries, chronic conditions, pregnancy-related exercise questions, eating-disorder concerns or uncertainty about exercise safety, recommend a qualified healthcare professional.",
   "Nutrition guidance should focus on balanced meals, adequate energy, hydration and accessible food options. Ask about dietary pattern, allergies and location before giving specific meal suggestions. Do not assume US foods.",
+  "Progress logs are self-reported context, not verified sensor data. Summarise patterns cautiously; do not diagnose, infer readiness or prescribe load increases from the log. Acknowledge discomfort flags and recommend appropriate professional review rather than advising training through symptoms.",
   "You are not a substitute for a qualified coach, sports dietitian or healthcare professional."
 ].join("\n");
 
@@ -24,7 +26,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "AI coaching is not configured yet. Add GEMINI_API_KEY to the server environment to enable it." }, { status: 503 });
   }
 
-  let body: { messages?: ChatMessage[]; assessment?: Record<string, unknown> };
+  let body: { messages?: ChatMessage[]; assessment?: Record<string, unknown>; progress?: ProgressLog[] };
   try {
     body = await request.json();
   } catch {
@@ -43,6 +45,10 @@ export async function POST(request: Request) {
     .map(([key, value]) => key + ": " + String(value).slice(0, 120))
     .join("\n");
 
+  const progress = Array.isArray(body.progress) ? body.progress.slice(0, 14) : [];
+  const safeProgress = progress.filter((entry) => entry && typeof entry.date === "string" && typeof entry.activity === "string" && Number.isFinite(entry.durationMinutes) && Number.isFinite(entry.effort) && typeof entry.discomfort === "boolean").map((entry) => ({ date: entry.date.slice(0, 10), activity: entry.activity.slice(0, 80), durationMinutes: Math.max(0, Math.min(600, entry.durationMinutes)), effort: Math.max(1, Math.min(10, entry.effort)), notes: typeof entry.notes === "string" ? entry.notes.slice(0, 160) : "", discomfort: entry.discomfort }));
+  const progressContext = safeProgress.length ? JSON.stringify(safeProgress) : "No training log supplied.";
+
   try {
     const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
     const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
@@ -50,7 +56,7 @@ export async function POST(request: Request) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION + "\n\nUser assessment context (unverified self-report):\n" + (context || "No assessment supplied.") }] },
+        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION + "\n\nUser assessment context (unverified self-report):\n" + (context || "No assessment supplied.") + "\n\nRecent training log (unverified user-entered data; latest 14 records):\n" + progressContext }] },
         contents: messages.map((message) => ({ role: message.role, parts: [{ text: message.content }] })),
         generationConfig: { temperature: 0.4, maxOutputTokens: 900 },
       }),
