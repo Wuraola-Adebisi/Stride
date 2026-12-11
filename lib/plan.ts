@@ -12,6 +12,9 @@ export type Assessment = {
   equipment: string;
   readiness: "clear" | "review";
   readinessNote: string;
+  foodRegion: string;
+  dietaryPattern: string;
+  foodAvoidances: string;
 };
 
 export type Session = {
@@ -160,4 +163,7 @@ export const defaultAssessment: Assessment = {
   equipment: "basic",
   readiness: "clear",
   readinessNote: "",
+  foodRegion: "",
+  dietaryPattern: "no preference",
+  foodAvoidances: "",
 };
