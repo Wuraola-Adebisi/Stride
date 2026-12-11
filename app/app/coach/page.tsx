@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { ArrowLeft, ArrowUp, Bot, LoaderCircle, ShieldCheck } from "lucide-react";
 import type { Assessment } from "@/lib/plan";
+import type { TrainingEntry } from "@/lib/progress";
+import { PROGRESS_STORAGE_KEY } from "@/lib/progress";
 
 type Message = { role: "user" | "model"; content: string };
 
@@ -17,6 +19,7 @@ const suggestions = [
 
 export default function CoachPage() {
   const [assessment, setAssessment] = useState<Assessment | null>(null);
+  const [progress, setProgress] = useState<TrainingEntry[]>([]);
   const [messages, setMessages] = useState<Message[]>([
     { role: "model", content: "I'm Stride's training and preparation assistant. I can help you understand training principles, think through nutrition, and make sense of your progress. I won't diagnose symptoms or replace a qualified coach or healthcare professional. What are you preparing for?" },
   ]);
@@ -28,6 +31,11 @@ export default function CoachPage() {
     try {
       const saved = localStorage.getItem("stride-assessment");
       if (saved) setAssessment(JSON.parse(saved));
+      const log = localStorage.getItem(PROGRESS_STORAGE_KEY);
+      if (log) {
+        const parsed = JSON.parse(log);
+        if (Array.isArray(parsed)) setProgress(parsed.slice(0, 14));
+      }
     } catch {
       setAssessment(null);
     }
@@ -47,7 +55,7 @@ export default function CoachPage() {
       const response = await fetch("/api/coach", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: nextMessages.slice(-12), assessment }),
+        body: JSON.stringify({ messages: nextMessages.slice(-12), assessment, progress }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "The coach could not respond.");
@@ -61,11 +69,11 @@ export default function CoachPage() {
 
   return (
     <main className="min-h-screen bg-[#f7f8f3]">
-      <header className="border-b border-[#e5e9e1] bg-white/80"><div className="shell flex h-[72px] items-center justify-between"><Link href="/" className="text-[21px] font-bold tracking-[-0.06em]">stride<span className="text-[#8b9a8e]">.</span></Link><Link href="/app" className="inline-flex items-center gap-2 text-xs font-semibold text-[#718071]"><ArrowLeft size={14}/> Assessment</Link></div></header>
+      <header className="border-b border-[#e5e9e1] bg-white/80"><div className="shell flex h-[72px] items-center justify-between"><Link href="/" className="text-[21px] font-bold tracking-[-0.06em]">stride<span className="text-[#8b9a8e]">.</span></Link><div className="flex items-center gap-4"><Link href="/app/progress" className="text-xs font-semibold text-[#718071]">Progress</Link><Link href="/app" className="inline-flex items-center gap-2 text-xs font-semibold text-[#718071]"><ArrowLeft size={14}/> Assessment</Link></div></div></header>
       <div className="shell grid max-w-[1100px] gap-8 pb-16 pt-10 lg:grid-cols-[.65fr_1.35fr] lg:pt-14">
         <aside><p className="eyebrow text-[#718071]">STRIDE INTELLIGENCE</p><h1 className="display mt-5 text-5xl font-semibold md:text-[58px]">A better way to think about your training.</h1><p className="mt-6 text-sm leading-7 text-[#69756e]">Ask questions, understand the reasoning behind training principles and explore practical ways to prepare. Your assessment can provide context for the conversation.</p>
           <div className="mt-8 rounded-2xl border border-[#e1e7dc] bg-white p-5"><div className="flex items-center gap-2 text-sm font-semibold"><ShieldCheck size={17} className="text-[#55745e]"/> Safety by design</div><p className="mt-2 text-xs leading-6 text-[#89948c]">Stride is educational, not clinical. It cannot assess symptoms, clear you for exercise, prescribe rehabilitation or replace qualified professional oversight. When you send a message, your chat and selected assessment details, including optional food avoidances, are sent to the configured AI provider. Do not share details you do not want processed.</p></div>
-          {assessment && <div className="mt-4 rounded-2xl border border-[#e1e7dc] bg-white p-5"><p className="eyebrow text-[#89948c]">YOUR CONTEXT</p><p className="mt-3 text-sm font-semibold">{assessment.focus}</p><p className="mt-1 text-xs text-[#89948c]">{assessment.experience} experience · {assessment.availability} days / week</p><Link href="/app" className="mt-4 inline-block text-xs font-semibold text-[#315b45]">Update assessment →</Link></div>}
+          {assessment && <div className="mt-4 rounded-2xl border border-[#e1e7dc] bg-white p-5"><p className="eyebrow text-[#89948c]">YOUR CONTEXT</p><p className="mt-3 text-sm font-semibold">{assessment.focus}</p><p className="mt-1 text-xs text-[#89948c]">{assessment.experience} experience · {assessment.availability} days / week</p><Link href="/app" className="mt-4 inline-block text-xs font-semibold text-[#315b45]">Update assessment →</Link><p className="mt-3 text-[11px] text-[#89948c]">{progress.length} recent training record(s) available to the coach.</p></div>}
         </aside>
         <section className="flex min-h-[680px] flex-col overflow-hidden rounded-[26px] border border-[#e4e9e0] bg-white shadow-[0_20px_70px_rgba(35,62,45,.06)]">
           <div className="flex items-center justify-between border-b border-[#edf0e9] px-5 py-4 sm:px-7"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#244c3b] text-[#d6f36a]"><Bot size={20}/></span><div><p className="text-sm font-semibold">Stride Coach</p><p className="mt-0.5 text-[11px] text-[#89948c]">Training · Nutrition · Preparation</p></div></div><span className="inline-flex items-center gap-1.5 rounded-full bg-[#eff5dc] px-3 py-1.5 text-[10px] font-semibold text-[#557047]"><span className="h-1.5 w-1.5 rounded-full bg-[#6f914d]"/> AI assistant</span></div>
