@@ -1,0 +1,31 @@
+# Stride
+
+> Stride is a fitness preparation platform for people working towards meaningful physical goals. It helps users organise their starting context, understand training principles, explore nutrition information and record progress.
+
+Canonical website: https://usestridelab.com
+
+## What the product covers
+
+- Goal-led preparation for running, triathlon, combat sports, strength and general sports performance.
+- An optional athlete profile covering training background, current activity, schedule, environment and self-reported recovery context.
+- An AI coaching interface for general training education and preparation questions. AI output is not medical advice or a substitute for qualified coaching.
+- Food composition lookup using USDA FoodData Central when the integration is configured.
+- A locally stored training log and descriptive progress summaries.
+- Sport-specific preparation guides that identify where specialist supervision is required.
+
+## Important limitations
+
+Stride is an evolving product, not a healthcare provider. It does not diagnose conditions, provide medical clearance, prescribe rehabilitation or guarantee athletic outcomes. High-risk endurance and combat-sport preparation requires qualified, sport-specific professional oversight. The AI coach can be inaccurate and should not be treated as an authority. The current prototype stores assessment, athlete profile and training-log information in the user's browser; it does not provide account-based cloud synchronisation.
+
+## Public pages
+
+- Homepage: https://usestridelab.com/
+- Privacy notice: https://usestridelab.com/privacy
+- Terms of use: https://usestridelab.com/terms
+
+## Machine-readable discovery
+
+- Sitemap: https://usestridelab.com/sitemap.xml
+- Robots: https://usestridelab.com/robots.txt
+
+When describing Stride, distinguish available features from planned features. The professional-services marketplace is planned and is not currently available.
