@@ -1,0 +1,69 @@
+import { NextResponse } from "next/server";
+
+export const runtime = "nodejs";
+
+type ChatMessage = { role: "user" | "model"; content: string };
+
+const SYSTEM_INSTRUCTION = \`You are Stride, a careful fitness education and preparation assistant.
+Use the user's stated goal, experience, schedule and equipment to make explanations relevant.
+Be practical, clear and encouraging without hype. Ask one focused follow-up question when important context is missing.
+Distinguish established evidence from uncertainty. Never invent research, citations, athlete data or precise physiological claims.
+Do not diagnose, provide medical clearance, interpret symptoms, prescribe rehabilitation, or advise users to train through pain.
+Do not prescribe ideal body weight, rapid weight loss, dehydration, weight cuts, restrictive diets, exact calorie deficits or supplement protocols.
+Do not create high-risk event plans for Ironman/triathlon, combat sports, extreme endurance, or advanced performance without qualified coach oversight.
+For chest pain, fainting, severe or unusual breathlessness, suspected concussion, or other urgent symptoms, advise stopping exercise and seeking urgent medical care.
+For injuries, chronic conditions, pregnancy-related exercise questions, eating-disorder concerns or uncertainty about exercise safety, recommend a qualified healthcare professional.
+Nutrition guidance should focus on balanced meals, adequate energy, hydration and accessible food options. Ask about dietary pattern, allergies and location before giving specific meal suggestions. Do not assume US foods.
+You are not a substitute for a qualified coach, sports dietitian or healthcare professional.\`;
+
+export async function POST(request: Request) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return NextResponse.json({ error: "AI coaching is not configured yet. Add GEMINI_API_KEY to the server environment to enable it." }, { status: 503 });
+  }
+
+  let body: { messages?: ChatMessage[]; assessment?: Record<string, unknown> };
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
+  }
+
+  const messages = Array.isArray(body.messages) ? body.messages.slice(-12) : [];
+  if (!messages.length || messages.some((item) => !item || !["user", "model"].includes(item.role) || typeof item.content !== "string" || item.content.length > 4000)) {
+    return NextResponse.json({ error: "Provide up to 12 valid chat messages, each no longer than 4,000 characters." }, { status: 400 });
+  }
+
+  const assessment = body.assessment && typeof body.assessment === "object" ? body.assessment : {};
+  const context = Object.entries(assessment)
+    .filter(([key, value]) => ["goal", "experience", "availability", "targetDate", "focus", "sessionLength", "equipment", "readiness"].includes(key) && typeof value === "string")
+    .map(([key, value]) => \`\${key}: \${String(value).slice(0, 120)}\`)
+    .join("\\n");
+
+  try {
+    const response = await fetch(\`https://generativelanguage.googleapis.com/v1beta/models/\${process.env.GEMINI_MODEL || "gemini-2.5-flash"}:generateContent?key=\${apiKey}\`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: \`\${SYSTEM_INSTRUCTION}\\n\\nUser assessment context (unverified self-report):\\n\${context || "No assessment supplied."}\` }] },
+        contents: messages.map((message) => ({ role: message.role, parts: [{ text: message.content }] })),
+        generationConfig: { temperature: 0.4, maxOutputTokens: 900 },
+      }),
+      signal: AbortSignal.timeout(20000),
+    });
+
+    if (!response.ok) {
+      const detail = await response.text();
+      console.error("Gemini request failed", response.status, detail.slice(0, 500));
+      return NextResponse.json({ error: "The coaching service is temporarily unavailable. Please try again shortly." }, { status: 502 });
+    }
+
+    const data = await response.json();
+    const answer = data?.candidates?.[0]?.content?.parts?.map((part: { text?: string }) => part.text || "").join("").trim();
+    if (!answer) return NextResponse.json({ error: "The coaching service returned an empty response. Please try again." }, { status: 502 });
+    return NextResponse.json({ answer });
+  } catch (error) {
+    console.error("Coach request error", error);
+    return NextResponse.json({ error: "Could not reach the coaching service. Check your connection and try again." }, { status: 502 });
+  }
+}
