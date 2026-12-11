@@ -148,7 +148,7 @@ export default function Home() {
         <div className="shell flex flex-col gap-5 py-8 text-[11px] text-[#89948c] sm:flex-row sm:items-center sm:justify-between">
           <Link href="/" className="flex items-center gap-2 text-base font-bold tracking-[-0.06em] text-[#17231f]"><span className="grid h-7 w-7 place-items-center rounded-lg bg-[#244c3b] text-[#d6f36a]"><MoveUpRight size={15}/></span>stride.</Link>
           <p>© {new Date().getFullYear()} Stride. Prepare for what moves you.</p>
-          <p>Fitness guidance, not medical advice.</p>
+          <div className="flex items-center gap-5"><Link href="/privacy" className="hover:text-[#17231f]">Privacy</Link><Link href="/terms" className="hover:text-[#17231f]">Terms</Link><span>Fitness guidance, not medical advice.</span></div>
         </div>
       </footer>
     </main>
