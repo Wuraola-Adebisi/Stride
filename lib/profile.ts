@@ -22,7 +22,7 @@ export const emptyAthleteProfile: AthleteProfile = {
   benchmarkResult: "",
   trainingEnvironment: "varies",
   preferredTime: "flexible",
-  averageSleep: "",
+  averageSleep: "varies / not sure",
   recoveryRating: "not sure",
   lifeDemand: "moderate",
   constraints: "",
