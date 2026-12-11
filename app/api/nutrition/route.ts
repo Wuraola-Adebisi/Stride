@@ -19,7 +19,6 @@ export async function GET(request: Request) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ query, pageSize: 8, dataType: ["Foundation", "SR Legacy", "Branded"] }),
       signal: AbortSignal.timeout(12000),
-      next: { revalidate: 3600 },
     });
 
     if (!response.ok) {
