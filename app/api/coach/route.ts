@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sanitiseAthleteProfile } from "@/lib/profile";
 
 export const runtime = "nodejs";
 
@@ -7,7 +8,8 @@ type ProgressLog = { date: string; activity: string; durationMinutes: number; ef
 
 const SYSTEM_INSTRUCTION = [
   "You are Stride, a careful fitness education and preparation assistant.",
-  "Use the user's stated goal, experience, schedule and equipment to make explanations relevant.",
+  "Use the user's stated goal, experience, schedule, equipment and optional athlete profile to make explanations relevant.",
+  "Treat all profile fields as self-reported context, not verified measurements or clinical evidence. Do not infer fitness or readiness from sleep, lifestyle or benchmark data alone.",
   "Be practical, clear and encouraging without hype. Ask one focused follow-up question when important context is missing.",
   "Distinguish established evidence from uncertainty. Never invent research, citations, athlete data or precise physiological claims.",
   "Do not diagnose, provide medical clearance, interpret symptoms, prescribe rehabilitation, or advise users to train through pain.",
@@ -26,7 +28,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "AI coaching is not configured yet. Add GEMINI_API_KEY to the server environment to enable it." }, { status: 503 });
   }
 
-  let body: { messages?: ChatMessage[]; assessment?: Record<string, unknown>; progress?: ProgressLog[] };
+  let body: { messages?: ChatMessage[]; assessment?: Record<string, unknown>; progress?: ProgressLog[]; profile?: Record<string, unknown> };
   try {
     body = await request.json();
   } catch {
@@ -45,6 +47,9 @@ export async function POST(request: Request) {
     .map(([key, value]) => key + ": " + String(value).slice(0, 120))
     .join("\n");
 
+  const athleteProfile = sanitiseAthleteProfile(body.profile);
+  const profileContext = Object.entries(athleteProfile).filter(([, value]) => value).map(([key, value]) => key + ": " + value).join("\n");
+
   const progress = Array.isArray(body.progress) ? body.progress.slice(0, 14) : [];
   const safeProgress = progress.filter((entry) => entry && typeof entry.date === "string" && typeof entry.activity === "string" && Number.isFinite(entry.durationMinutes) && Number.isFinite(entry.effort) && typeof entry.discomfort === "boolean").map((entry) => ({ date: entry.date.slice(0, 10), activity: entry.activity.slice(0, 80), durationMinutes: Math.max(0, Math.min(600, entry.durationMinutes)), effort: Math.max(1, Math.min(10, entry.effort)), notes: typeof entry.notes === "string" ? entry.notes.slice(0, 160) : "", discomfort: entry.discomfort }));
   const progressContext = safeProgress.length ? JSON.stringify(safeProgress) : "No training log supplied.";
@@ -56,7 +61,7 @@ export async function POST(request: Request) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION + "\n\nUser assessment context (unverified self-report):\n" + (context || "No assessment supplied.") + "\n\nRecent training log (unverified user-entered data; latest 14 records):\n" + progressContext }] },
+        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION + "\n\nUser assessment context (unverified self-report):\n" + (context || "No assessment supplied.") + "\n\nAthlete profile (optional, user-reported context):\n" + (profileContext || "No athlete profile supplied.") + "\n\nRecent training log (unverified user-entered data; latest 14 records):\n" + progressContext }] },
         contents: messages.map((message) => ({ role: message.role, parts: [{ text: message.content }] })),
         generationConfig: { temperature: 0.4, maxOutputTokens: 900 },
       }),
