@@ -37,7 +37,7 @@ export async function POST(request: Request) {
   }
 
   const assessment = body.assessment && typeof body.assessment === "object" ? body.assessment : {};
-  const allowedKeys = ["goal", "experience", "availability", "targetDate", "focus", "sessionLength", "equipment", "readiness"];
+  const allowedKeys = ["goal", "experience", "availability", "targetDate", "focus", "sessionLength", "equipment", "readiness", "foodRegion", "dietaryPattern", "foodAvoidances"];
   const context = Object.entries(assessment)
     .filter(([key, value]) => allowedKeys.includes(key) && typeof value === "string")
     .map(([key, value]) => key + ": " + String(value).slice(0, 120))
