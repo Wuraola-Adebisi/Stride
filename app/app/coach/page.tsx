@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
-import { ArrowLeft, ArrowUp, Bot, LoaderCircle, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowUp, Bot, LoaderCircle, ShieldCheck } from "lucide-react";
 import type { Assessment } from "@/lib/plan";
 
 type Message = { role: "user" | "model"; content: string };
