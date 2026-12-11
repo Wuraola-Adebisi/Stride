@@ -6,82 +6,37 @@ export const runtime = "nodejs";
 type ChatMessage = { role: "user" | "model"; content: string };
 type ProgressLog = { date: string; activity: string; durationMinutes: number; effort: number; notes?: string; discomfort: boolean };
 
-const SYSTEM_INSTRUCTION = [
-  "You are Stride, a careful fitness education and preparation assistant.",
-  "Use the user's stated goal, experience, schedule, equipment and optional athlete profile to make explanations relevant.",
-  "Treat all profile fields as self-reported context, not verified measurements or clinical evidence. Do not infer fitness or readiness from sleep, lifestyle or benchmark data alone.",
-  "Be practical, clear and encouraging without hype. Ask one focused follow-up question when important context is missing.",
-  "Distinguish established evidence from uncertainty. Never invent research, citations, athlete data or precise physiological claims.",
-  "Do not diagnose, provide medical clearance, interpret symptoms, prescribe rehabilitation, or advise users to train through pain.",
-  "Do not prescribe ideal body weight, rapid weight loss, dehydration, weight cuts, restrictive diets, exact calorie deficits or supplement protocols.",
-  "Do not create high-risk event plans for Ironman/triathlon, combat sports, extreme endurance, or advanced performance without qualified coach oversight.",
-  "For chest pain, fainting, severe or unusual breathlessness, suspected concussion, or other urgent symptoms, advise stopping exercise and seeking urgent medical care.",
-  "For injuries, chronic conditions, pregnancy-related exercise questions, eating-disorder concerns or uncertainty about exercise safety, recommend a qualified healthcare professional.",
-  "Nutrition guidance should focus on balanced meals, adequate energy, hydration and accessible food options. Ask about dietary pattern, allergies and location before giving specific meal suggestions. Do not assume US foods.",
-  "Progress logs are self-reported context, not verified sensor data. Summarise patterns cautiously; do not diagnose, infer readiness or prescribe load increases from the log. Acknowledge discomfort flags and recommend appropriate professional review rather than advising training through symptoms.",
-  "You are not a substitute for a qualified coach, sports dietitian or healthcare professional."
-].join("\n");
+function buildGuidance(question: string, context: string, profile: string, progress: ProgressLog[]) {
+  const q = question.toLowerCase();
+  const intro = context ? "I’ve taken your assessment into account. " : "";
+  const profileLine = profile ? " Your athlete profile is available as self-reported context, but it is not a readiness assessment." : "";
+  if (/pain|hurt|injur|dizzy|faint|chest|breathless|concussion|symptom/.test(q)) return "I can’t assess symptoms or determine whether it is safe to continue training. Stop the session if you are experiencing pain, dizziness or unusual symptoms. Chest pain, fainting, severe or unusual breathlessness, or suspected concussion warrants urgent medical care. For a non-urgent injury or persistent discomfort, speak with a qualified healthcare professional before changing your training.";
+  if (/ironman|triathlon|marathon|ultra|boxing match|fight|bout|weight cut/.test(q)) return "That goal needs a plan built around your event, current training history and progression, ideally with a qualified coach who can review it in person. Stride’s general guidance is not a substitute for specialist endurance or combat-sport programming. Do not use a generic weekly template for this preparation. Start by confirming your event format, date, current baseline and access to qualified coaching.";
+  if (/eat|food|nutrition|protein|meal|hydration|drink/.test(q)) return intro + "A practical starting point is to build regular meals around a carbohydrate source for training energy, a protein source, vegetables or fruit, and fats. Include enough food across the day rather than trying to compensate for training by restricting intake. Hydrate regularly and adjust for heat, session duration and sweat loss. Specific needs depend on your sport, health, dietary pattern and food access; a sports dietitian can help with individual targets." + profileLine;
+  if (/busy|schedule|time|week|balance|availability/.test(q)) return intro + "Make consistency fit your actual week. Choose a small number of realistic training windows, decide in advance which session matters most, and keep a shorter fallback option for disrupted days. Avoid trying to cram missed sessions together. Recovery and rest days are part of the structure, not unused space." + profileLine;
+  if (/month|start|beginner|first|structure|plan/.test(q)) return intro + "For a first training block, begin with a repeatable routine rather than a demanding target. Establish your available days, keep most early sessions comfortable, learn the movement or sport-specific basics, and record how each session felt. Increase only one training variable at a time and leave room for recovery. The right progression depends on your goal and current baseline; this general guidance is not an individual training prescription." + profileLine;
+  if (/progress|track|measure|improve|result/.test(q)) {
+    const total = progress.reduce((sum, item) => sum + item.durationMinutes, 0);
+    const logSummary = progress.length ? " Your log currently contains " + progress.length + " self-reported session(s), including " + total + " recorded minutes." : " You have not logged any sessions yet, so there is no training history to review.";
+    const caution = progress.some((entry) => entry.discomfort) ? " Your log also contains a discomfort flag; do not use progress metrics to justify training through symptoms. Seek appropriate professional review." : progress.filter((entry) => entry.effort >= 8).length >= 2 ? " Several logged sessions have a high perceived-effort rating. Review whether your schedule leaves enough recovery; these entries alone cannot establish readiness." : "";
+    return "Track a few consistent measures: sessions completed, duration, perceived effort, how well the session matched its purpose, and any discomfort. Compare similar weeks rather than treating one result as proof of fitness change." + logSummary + caution;
+  }
+  return intro + "A useful way to work through this is to clarify the outcome, your current baseline, the time you can realistically commit and any constraints that affect training. Then choose the simplest repeatable next step and review how it goes. Tell me which part you want to work through first: training structure, recovery, nutrition or progress." + profileLine;
+}
 
 export async function POST(request: Request) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    return NextResponse.json({ error: "AI coaching is not configured yet. Add GEMINI_API_KEY to the server environment to enable it." }, { status: 503 });
-  }
-
   let body: { messages?: ChatMessage[]; assessment?: Record<string, unknown>; progress?: ProgressLog[]; profile?: Record<string, unknown> };
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
-  }
-
+  try { body = await request.json(); } catch { return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 }); }
   const messages = Array.isArray(body.messages) ? body.messages.slice(-12) : [];
-  if (!messages.length || messages.some((item) => !item || !["user", "model"].includes(item.role) || typeof item.content !== "string" || item.content.length > 4000)) {
-    return NextResponse.json({ error: "Provide up to 12 valid chat messages, each no longer than 4,000 characters." }, { status: 400 });
-  }
-
+  if (!messages.length || messages.some((item) => !item || !["user", "model"].includes(item.role) || typeof item.content !== "string" || item.content.length > 4000)) return NextResponse.json({ error: "Provide up to 12 valid chat messages, each no longer than 4,000 characters." }, { status: 400 });
   const assessment = body.assessment && typeof body.assessment === "object" ? body.assessment : {};
   const allowedKeys = ["goal", "experience", "availability", "targetDate", "focus", "eventFormat", "currentBaseline", "coachAccess", "sessionLength", "equipment", "readiness", "foodRegion", "dietaryPattern", "foodAvoidances"];
-  const context = Object.entries(assessment)
-    .filter(([key, value]) => allowedKeys.includes(key) && typeof value === "string")
-    .map(([key, value]) => key + ": " + String(value).slice(0, 120))
-    .join("\n");
-
+  const context = Object.entries(assessment).filter(([key, value]) => allowedKeys.includes(key) && typeof value === "string").map(([key, value]) => key + ": " + String(value).slice(0, 120)).join("\n");
   const athleteProfile = body.profile && typeof body.profile === "object" ? sanitiseAthleteProfile(body.profile) : null;
-  const profileContext = athleteProfile
-    ? Object.entries(athleteProfile).filter(([, value]) => value).map(([key, value]) => key + ": " + value).join("\n")
-    : "";
-
+  const profileContext = athleteProfile ? Object.entries(athleteProfile).filter(([, value]) => value).map(([key, value]) => key + ": " + value).join("\n") : "";
   const progress = Array.isArray(body.progress) ? body.progress.slice(0, 14) : [];
   const safeProgress = progress.filter((entry) => entry && typeof entry.date === "string" && typeof entry.activity === "string" && Number.isFinite(entry.durationMinutes) && Number.isFinite(entry.effort) && typeof entry.discomfort === "boolean").map((entry) => ({ date: entry.date.slice(0, 10), activity: entry.activity.slice(0, 80), durationMinutes: Math.max(0, Math.min(600, entry.durationMinutes)), effort: Math.max(1, Math.min(10, entry.effort)), notes: typeof entry.notes === "string" ? entry.notes.slice(0, 160) : "", discomfort: entry.discomfort }));
-  const progressContext = safeProgress.length ? JSON.stringify(safeProgress) : "No training log supplied.";
-
-  try {
-    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-    const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION + "\n\nUser assessment context (unverified self-report):\n" + (context || "No assessment supplied.") + "\n\nAthlete profile (optional, user-reported context):\n" + (profileContext || "No athlete profile supplied.") + "\n\nRecent training log (unverified user-entered data; latest 14 records):\n" + progressContext }] },
-        contents: messages.map((message) => ({ role: message.role, parts: [{ text: message.content }] })),
-        generationConfig: { temperature: 0.4, maxOutputTokens: 900 },
-      }),
-      signal: AbortSignal.timeout(20000),
-    });
-
-    if (!response.ok) {
-      const detail = await response.text();
-      console.error("Gemini request failed", response.status, detail.slice(0, 500));
-      return NextResponse.json({ error: "The coaching service is temporarily unavailable. Please try again shortly." }, { status: 502 });
-    }
-
-    const data = await response.json();
-    const answer = data?.candidates?.[0]?.content?.parts?.map((part: { text?: string }) => part.text || "").join("").trim();
-    if (!answer) return NextResponse.json({ error: "The coaching service returned an empty response. Please try again." }, { status: 502 });
-    return NextResponse.json({ answer });
-  } catch (error) {
-    console.error("Coach request error", error);
-    return NextResponse.json({ error: "Could not reach the coaching service. Check your connection and try again." }, { status: 502 });
-  }
+  const latestQuestion = [...messages].reverse().find((message) => message.role === "user")?.content || "";
+  const answer = buildGuidance(latestQuestion, context, profileContext, safeProgress);
+  return NextResponse.json({ answer, mode: "guided", source: "Stride built-in guidance" });
 }
