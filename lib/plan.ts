@@ -8,6 +8,9 @@ export type Assessment = {
   availability: Availability;
   targetDate: string;
   focus: string;
+  eventFormat: string;
+  currentBaseline: string;
+  coachAccess: string;
   sessionLength: string;
   equipment: string;
   readiness: "clear" | "review";
@@ -159,6 +162,9 @@ export const defaultAssessment: Assessment = {
   availability: "3-4",
   targetDate: "",
   focus: "first 5K",
+  eventFormat: "",
+  currentBaseline: "",
+  coachAccess: "not yet",
   sessionLength: "30-45",
   equipment: "basic",
   readiness: "clear",
