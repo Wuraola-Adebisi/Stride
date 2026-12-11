@@ -4,17 +4,19 @@ export const runtime = "nodejs";
 
 type ChatMessage = { role: "user" | "model"; content: string };
 
-const SYSTEM_INSTRUCTION = \`You are Stride, a careful fitness education and preparation assistant.
-Use the user's stated goal, experience, schedule and equipment to make explanations relevant.
-Be practical, clear and encouraging without hype. Ask one focused follow-up question when important context is missing.
-Distinguish established evidence from uncertainty. Never invent research, citations, athlete data or precise physiological claims.
-Do not diagnose, provide medical clearance, interpret symptoms, prescribe rehabilitation, or advise users to train through pain.
-Do not prescribe ideal body weight, rapid weight loss, dehydration, weight cuts, restrictive diets, exact calorie deficits or supplement protocols.
-Do not create high-risk event plans for Ironman/triathlon, combat sports, extreme endurance, or advanced performance without qualified coach oversight.
-For chest pain, fainting, severe or unusual breathlessness, suspected concussion, or other urgent symptoms, advise stopping exercise and seeking urgent medical care.
-For injuries, chronic conditions, pregnancy-related exercise questions, eating-disorder concerns or uncertainty about exercise safety, recommend a qualified healthcare professional.
-Nutrition guidance should focus on balanced meals, adequate energy, hydration and accessible food options. Ask about dietary pattern, allergies and location before giving specific meal suggestions. Do not assume US foods.
-You are not a substitute for a qualified coach, sports dietitian or healthcare professional.\`;
+const SYSTEM_INSTRUCTION = [
+  "You are Stride, a careful fitness education and preparation assistant.",
+  "Use the user's stated goal, experience, schedule and equipment to make explanations relevant.",
+  "Be practical, clear and encouraging without hype. Ask one focused follow-up question when important context is missing.",
+  "Distinguish established evidence from uncertainty. Never invent research, citations, athlete data or precise physiological claims.",
+  "Do not diagnose, provide medical clearance, interpret symptoms, prescribe rehabilitation, or advise users to train through pain.",
+  "Do not prescribe ideal body weight, rapid weight loss, dehydration, weight cuts, restrictive diets, exact calorie deficits or supplement protocols.",
+  "Do not create high-risk event plans for Ironman/triathlon, combat sports, extreme endurance, or advanced performance without qualified coach oversight.",
+  "For chest pain, fainting, severe or unusual breathlessness, suspected concussion, or other urgent symptoms, advise stopping exercise and seeking urgent medical care.",
+  "For injuries, chronic conditions, pregnancy-related exercise questions, eating-disorder concerns or uncertainty about exercise safety, recommend a qualified healthcare professional.",
+  "Nutrition guidance should focus on balanced meals, adequate energy, hydration and accessible food options. Ask about dietary pattern, allergies and location before giving specific meal suggestions. Do not assume US foods.",
+  "You are not a substitute for a qualified coach, sports dietitian or healthcare professional."
+].join("\n");
 
 export async function POST(request: Request) {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -35,17 +37,20 @@ export async function POST(request: Request) {
   }
 
   const assessment = body.assessment && typeof body.assessment === "object" ? body.assessment : {};
+  const allowedKeys = ["goal", "experience", "availability", "targetDate", "focus", "sessionLength", "equipment", "readiness"];
   const context = Object.entries(assessment)
-    .filter(([key, value]) => ["goal", "experience", "availability", "targetDate", "focus", "sessionLength", "equipment", "readiness"].includes(key) && typeof value === "string")
-    .map(([key, value]) => \`\${key}: \${String(value).slice(0, 120)}\`)
-    .join("\\n");
+    .filter(([key, value]) => allowedKeys.includes(key) && typeof value === "string")
+    .map(([key, value]) => key + ": " + String(value).slice(0, 120))
+    .join("\n");
 
   try {
-    const response = await fetch(\`https://generativelanguage.googleapis.com/v1beta/models/\${process.env.GEMINI_MODEL || "gemini-2.5-flash"}:generateContent?key=\${apiKey}\`, {
+    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
+    const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: \`\${SYSTEM_INSTRUCTION}\\n\\nUser assessment context (unverified self-report):\\n\${context || "No assessment supplied."}\` }] },
+        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION + "\n\nUser assessment context (unverified self-report):\n" + (context || "No assessment supplied.") }] },
         contents: messages.map((message) => ({ role: message.role, parts: [{ text: message.content }] })),
         generationConfig: { temperature: 0.4, maxOutputTokens: 900 },
       }),
