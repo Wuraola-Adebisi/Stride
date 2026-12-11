@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-export const metadata = { title: "Terms of Use", description: "Terms for using the Stride product prototype." };
+export const metadata = { title: "Terms of Use", description: "Terms for using the Stride product prototype.", alternates: { canonical: "/terms" } };
 
 export default function TermsPage() {
   return (
