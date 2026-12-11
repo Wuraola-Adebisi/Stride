@@ -15,7 +15,7 @@ Stride is a global fitness preparation platform for people pursuing meaningful p
 
 ## Current functionality
 
-- Multi-step assessment covering goal, experience, availability, session length, equipment and readiness.
+- Multi-step assessment covering goal, experience, availability, session length, equipment, readiness, optional event format, current baseline and coach access.
 - Optional food-region, dietary-pattern and food-avoidance details.
 - Goal- and experience-specific weekly training structures.
 - Sport-specific guide covering discipline demands, baseline information, preparation phases, professional oversight and key safety limits.
