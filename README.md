@@ -8,7 +8,7 @@ Stride is a global fitness preparation platform for people pursuing meaningful p
 - Contextual AI coaching for training education and preparation
 - Food composition lookup using USDA FoodData Central
 - Nutrition context for food region, dietary pattern and food avoidances
-- Progress tracking and adaptive weekly reviews (next development stage)
+- Local training log with weekly summaries and conservative review prompts
 - Professional discovery marketplace (planned for a later release)
 
 ## Current functionality
@@ -18,7 +18,10 @@ Stride is a global fitness preparation platform for people pursuing meaningful p
 - Goal- and experience-specific weekly training structures.
 - AI coach interface backed by Gemini when configured.
 - Food search backed by USDA FoodData Central when configured.
-- Assessment data is currently stored in browser local storage. It is not synced to an account or database.
+- Training log for completed sessions, duration, perceived effort, notes and discomfort flags.
+- Weekly review summarising sessions, recorded minutes, average effort and changes in recorded duration.
+- AI coach can use up to 14 recent training records as additional user-reported context.
+- Assessment and training log data are currently stored in browser local storage. They are not synced to an account or database.
 
 ## Configure integrations
 
@@ -62,6 +65,8 @@ npm run build
 
 Stride is a fitness education product, not a medical service. It does not diagnose, provide medical clearance, calculate an ideal body weight or prescribe clinical nutrition. High-risk endurance and combat-sport preparation require qualified in-person oversight.
 
-The AI coach receives the conversation and selected assessment context when a user sends a message. This can include optional food-region, dietary-pattern and food-avoidance details. Users should not enter information they do not want processed by the AI provider. The current prototype stores assessment details in browser local storage and does not provide account-level data controls or cloud synchronisation.
+The AI coach receives the conversation, selected assessment context and up to 14 recent user-entered training records when a user sends a message. This can include optional food-region, dietary-pattern and food-avoidance details. Training records may include session dates, activity descriptions, duration, perceived effort, notes and discomfort flags. Users should not enter information they do not want processed by the AI provider. The current prototype stores assessment details in browser local storage and does not provide account-level data controls or cloud synchronisation.
+
+Weekly comparisons are descriptive and are not validated clinical assessments or training-load prescriptions. Progress records are stored locally in this browser and can be deleted from the progress interface.
 
 The current application has no durable API rate limiting or authentication. Before a public launch, add user authentication, abuse protection and provider usage limits, then review privacy, retention and consent flows.
