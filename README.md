@@ -44,11 +44,20 @@ npm run typecheck
 npm run build
 ```
 
+## Design system
+
+- Type: Geist Sans (installed from the `geist` package, so no font request leaves the site). Headlines use the `.display` and `.heading` classes in `app/globals.css`.
+- Colour: primitives and semantic roles live in `app/globals.css` as RGB channels. `tailwind.config.ts` exposes the roles (`ground`, `surface`, `ink`, `muted`, `faint`, `line`, `field`, `brand`, `signal`, `night`, `caution`). Components use role names only. Every text role passes 4.5:1 on every surface.
+- Shape: `rounded-field` (12px), `rounded-card` (20px), `rounded-panel` (28px) and pills.
+- Photos: Unsplash images, listed once in `lib/media.ts`. Change an id there to swap a photo everywhere.
+- Shared pieces: `components/site-header.tsx`, `components/site-footer.tsx`, `components/workspace-nav.tsx` (added to every `/app` page by `app/app/layout.tsx`).
+
 ## Stack
 
 - Next.js App Router
 - React + TypeScript
 - Tailwind CSS
+- Geist Sans via the `geist` package
 - Built-in guided response logic (temporary; no external AI provider)
 - Built-in food reference catalogue (temporary; estimates only)
 
