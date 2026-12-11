@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { ArrowLeft, Search, Utensils } from "lucide-react";
 
-type Food = { id: number; name: string; brand: string | null; dataType: string; serving: string; nutrients: { name: string; amount: number | null; unit: string }[] };
+type Food = { id: string; name: string; brand: string | null; dataType: string; serving: string; nutrients: { name: string; amount: number | null; unit: string }[] };
 
 export default function NutritionPage() {
   const [query, setQuery] = useState("");
