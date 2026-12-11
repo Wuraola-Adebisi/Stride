@@ -10,6 +10,7 @@ Stride is a global fitness preparation platform for people pursuing meaningful p
 - Nutrition context for food region, dietary pattern and food avoidances
 - Local training log with weekly summaries and conservative review prompts
 - Optional athlete profile with sport history, current activity, performance benchmark, training environment and recovery context
+- Sport-specific preparation guides for road running, triathlon/Ironman, combat sports, strength/body composition and general sports performance
 - Professional discovery marketplace (planned for a later release)
 
 ## Current functionality
@@ -17,6 +18,7 @@ Stride is a global fitness preparation platform for people pursuing meaningful p
 - Multi-step assessment covering goal, experience, availability, session length, equipment and readiness.
 - Optional food-region, dietary-pattern and food-avoidance details.
 - Goal- and experience-specific weekly training structures.
+- Sport-specific guide covering discipline demands, baseline information, preparation phases, professional oversight and key safety limits.
 - AI coach interface backed by Gemini when configured.
 - Food search backed by USDA FoodData Central when configured.
 - Training log for completed sessions, duration, perceived effort, notes and discomfort flags.
