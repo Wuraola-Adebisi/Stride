@@ -26,6 +26,8 @@ export default function Home() {
           <a href="#how-it-works" className="transition hover:text-[#17231f]">How it works</a>
           <a href="#goals" className="transition hover:text-[#17231f]">Your goals</a>
           <a href="#approach" className="transition hover:text-[#17231f]">Our approach</a>
+          <Link href="/app/coach" className="transition hover:text-[#17231f]">AI coach</Link>
+          <Link href="/app/nutrition" className="transition hover:text-[#17231f]">Food data</Link>
         </nav>
         <Link href="/app" className="inline-flex items-center gap-2 rounded-full bg-[#244c3b] px-5 py-3 text-[13px] font-semibold text-white transition hover:bg-[#183b2c]">
           Get started <ArrowRight size={15}/>
@@ -148,7 +150,7 @@ export default function Home() {
         <div className="shell flex flex-col gap-5 py-8 text-[11px] text-[#89948c] sm:flex-row sm:items-center sm:justify-between">
           <Link href="/" className="flex items-center gap-2 text-base font-bold tracking-[-0.06em] text-[#17231f]"><span className="grid h-7 w-7 place-items-center rounded-lg bg-[#244c3b] text-[#d6f36a]"><MoveUpRight size={15}/></span>stride.</Link>
           <p>© {new Date().getFullYear()} Stride. Prepare for what moves you.</p>
-          <div className="flex items-center gap-5"><Link href="/privacy" className="hover:text-[#17231f]">Privacy</Link><Link href="/terms" className="hover:text-[#17231f]">Terms</Link><span>Fitness guidance, not medical advice.</span></div>
+          <div className="flex items-center gap-5"><Link href="/privacy" className="hover:text-[#17231f]">Privacy</Link><Link href="/terms" className="hover:text-[#17231f]">Terms</Link><Link href="/app/coach" className="hover:text-[#17231f]">Coach</Link><Link href="/app/nutrition" className="hover:text-[#17231f]">Nutrition</Link><span>Fitness guidance, not medical advice.</span></div>
         </div>
       </footer>
     </main>
