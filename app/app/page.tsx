@@ -19,7 +19,7 @@ const experienceOptions: {id: Experience; title: string; description: string}[] 
   { id: "advanced", title: "Experienced", description: "I have a training history and specific performance goals" },
 ];
 
-const initial = { goal: "running" as Goal, experience: "new" as Experience, availability: "3-4", targetDate: "", focus: "first 5K", sessionLength: "30-45", equipment: "basic", readiness: "clear" as "clear" | "review", readinessNote: "" };
+const initial: Assessment = { goal: "running" as Goal, experience: "new" as Experience, availability: "3-4", targetDate: "", focus: "first 5K", sessionLength: "30-45", equipment: "basic", readiness: "clear" as "clear" | "review", readinessNote: "" };
 
 export default function StartPage() {
   const [data, setData] = useState(initial);
@@ -27,7 +27,7 @@ export default function StartPage() {
   const [submitted, setSubmitted] = useState(false);
   const selectedGoal = goals.find((item) => item.id === data.goal)!;
   const selectedExperience = experienceOptions.find((item) => item.id === data.experience)!;
-  const update = <K extends keyof typeof initial>(key: K, value: (typeof initial)[K]) => setData((current) => ({ ...current, [key]: value }));
+  const update = <K extends keyof Assessment>(key: K, value: Assessment[K]) => setData((current) => ({ ...current, [key]: value }));
 
   function submit() {
     const assessment: Assessment = { ...data };
