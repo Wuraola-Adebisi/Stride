@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import { ArrowLeft, ArrowUp, Bot, LoaderCircle, ShieldCheck } from "lucide-react";
 import type { Assessment } from "@/lib/plan";
 
@@ -69,7 +70,7 @@ export default function CoachPage() {
         <section className="flex min-h-[680px] flex-col overflow-hidden rounded-[26px] border border-[#e4e9e0] bg-white shadow-[0_20px_70px_rgba(35,62,45,.06)]">
           <div className="flex items-center justify-between border-b border-[#edf0e9] px-5 py-4 sm:px-7"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#244c3b] text-[#d6f36a]"><Bot size={20}/></span><div><p className="text-sm font-semibold">Stride Coach</p><p className="mt-0.5 text-[11px] text-[#89948c]">Training · Nutrition · Preparation</p></div></div><span className="inline-flex items-center gap-1.5 rounded-full bg-[#eff5dc] px-3 py-1.5 text-[10px] font-semibold text-[#557047]"><span className="h-1.5 w-1.5 rounded-full bg-[#6f914d]"/> AI assistant</span></div>
           <div className="flex-1 space-y-5 overflow-y-auto p-5 sm:p-7">
-            {messages.map((message,index)=><div key={index} className={`flex ${message.role==="user" ? "justify-end" : "justify-start"}`}><div className={`max-w-[88%] rounded-2xl px-4 py-3.5 text-[13px] leading-6 ${message.role==="user" ? "rounded-br-sm bg-[#244c3b] text-white" : "rounded-bl-sm bg-[#f3f5ef] text-[#34443a]"}`}>{message.content.split("\\n").map((line,i)=><p key={i} className={i ? "mt-2" : ""}>{line}</p>)}</div></div>)}
+            {messages.map((message,index)=><div key={index} className={`flex ${message.role==="user" ? "justify-end" : "justify-start"}`}><div className={`max-w-[88%] rounded-2xl px-4 py-3.5 text-[13px] leading-6 ${message.role==="user" ? "rounded-br-sm bg-[#244c3b] text-white" : "rounded-bl-sm bg-[#f3f5ef] text-[#34443a]"}`}>{message.content.split("\n").map((line,i)=><p key={i} className={i ? "mt-2" : ""}>{line}</p>)}</div></div>)}
             {loading && <div className="flex justify-start"><div className="flex items-center gap-2 rounded-2xl bg-[#f3f5ef] px-4 py-3 text-xs text-[#718071]"><LoaderCircle size={15} className="animate-spin"/> Thinking through that…</div></div>}
             {error && <div className="rounded-xl border border-[#ead8c3] bg-[#fbf6ef] p-4 text-xs leading-5 text-[#80552d]">{error}<button type="button" onClick={()=>send(undefined,messages[messages.length-1]?.content)} className="ml-2 font-bold underline">Try again</button></div>}
             {messages.length===1 && <div className="pt-2"><p className="mb-3 text-[10px] font-bold uppercase tracking-[.14em] text-[#9aa39c]">A few places to start</p><div className="flex flex-wrap gap-2">{suggestions.map((item)=><button type="button" key={item} onClick={()=>send(undefined,item)} className="rounded-full border border-[#e3e9df] px-3.5 py-2 text-left text-[11px] text-[#637168] transition hover:border-[#9bad9a] hover:bg-[#f7f9f4]">{item}</button>)}</div></div>}
