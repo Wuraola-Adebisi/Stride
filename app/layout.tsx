@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   description:
     "A more considered way to prepare for your next physical goal. Personalised training, nutrition and progress guidance built around you.",
   applicationName: "Stride",
+  manifest: "/manifest.webmanifest",
+  icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" },
   category: "health and fitness",
   alternates: { languages: { "en": "/" } },
   openGraph: {
