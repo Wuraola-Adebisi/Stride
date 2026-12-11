@@ -77,7 +77,7 @@ export default function StartPage() {
                 <div className="flex justify-between gap-4 text-sm"><span className="text-[#89948c]">Training days</span><strong>{time} days / week</strong></div>
                 <div className="flex justify-between gap-4 text-sm"><span className="text-[#89948c]">Target date</span><strong>{target || "Not set"}</strong></div>
               </div>
-              <Link href="/app/plan" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#244c3b] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#183b2c]">Explore an example plan <ArrowRight size={16}/></Link>
+              {goal === "running" ? <Link href="/app/plan" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#244c3b] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#183b2c]">Explore an example running plan <ArrowRight size={16}/></Link> : <p className="mt-8 rounded-xl bg-[#f5f7f1] p-4 text-xs leading-6 text-[#748078]">A goal-specific programme preview for this category is part of the next build stage. We have not generated a generic plan that could misrepresent the preparation required.</p>}
               <p className="mt-5 text-[11px] text-[#89948c]">Your answers are currently held in this browser session only and are not saved to an account.</p>
             </div>
           )}
