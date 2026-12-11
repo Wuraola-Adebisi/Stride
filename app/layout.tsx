@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s | Stride",
   },
   description:
-    "A more considered way to prepare for your next physical goal. Personalised training, nutrition and progress guidance built around you.",
+    "A fitness preparation workspace with goal assessment, educational training structures, nutrition references and progress tracking.",
   applicationName: "Stride",
   manifest: "/manifest.webmanifest",
   icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Stride — Prepare for what moves you",
     description:
-      "Turn your next fitness goal into a clear, personal plan. Train with direction, build consistency and see your progress.",
+      "Prepare for a fitness goal with structured starting points, practical guidance and a place to track your progress.",
     type: "website",
     siteName: "Stride",
     locale: "en_US",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Stride — Prepare for what moves you",
-    description: "A clear, personal plan for the physical goal you're working towards.",
+    description: "Fitness preparation tools for your next physical goal.",
     images: ["/opengraph-image"],
   },
   robots: {
