@@ -33,7 +33,7 @@ export default function Home() {
           <a href="#how-it-works" className="transition hover:text-[#17231f]">How it works</a>
           <a href="#goals" className="transition hover:text-[#17231f]">Your goals</a>
           <a href="#approach" className="transition hover:text-[#17231f]">Our approach</a>
-          <Link href="/app/coach" className="transition hover:text-[#17231f]">AI coach</Link>
+          <Link href="/app/coach" className="transition hover:text-[#17231f]">Guided coach</Link>
           <Link href="/app/nutrition" className="transition hover:text-[#17231f]">Food data</Link>
           <Link href="/app/progress" className="transition hover:text-[#17231f]">Progress</Link>
           <Link href="/app/profile" className="transition hover:text-[#17231f]">Athlete profile</Link>
