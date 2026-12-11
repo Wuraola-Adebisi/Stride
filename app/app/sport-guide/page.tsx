@@ -37,7 +37,9 @@ export default function SportGuidePage() {
         <h1 className="display mt-4 text-5xl font-semibold md:text-[64px]">{guide.title}.</h1>
         <p className="mt-5 max-w-[760px] text-sm leading-7 text-[#69756e]">{guide.demand}</p>
 
-        <section className="mt-10 rounded-2xl border border-[#e4e9e0] bg-white p-6 sm:p-8">
+        <section className="mt-8 rounded-2xl border border-[#e4e9e0] bg-white p-6 sm:p-8"><p className="eyebrow text-[#89948c]">YOUR EVENT CONTEXT</p><div className="mt-4 grid gap-4 sm:grid-cols-3"><div><p className="text-[11px] text-[#89948c]">Format or outcome</p><p className="mt-1 text-sm font-semibold">{assessment.eventFormat || "Not specified"}</p></div><div><p className="text-[11px] text-[#89948c]">Current baseline</p><p className="mt-1 text-sm font-semibold">{assessment.currentBaseline || "Not provided"}</p></div><div><p className="text-[11px] text-[#89948c]">Coach access</p><p className="mt-1 text-sm font-semibold">{assessment.coachAccess || "Not specified"}</p></div></div><p className="mt-4 text-xs text-[#89948c]">Edit these details in your <Link href="/app" className="font-semibold text-[#315b45]">assessment</Link> at any time.</p></section>
+
+        <section className="mt-5 rounded-2xl border border-[#e4e9e0] bg-white p-6 sm:p-8">
           <p className="eyebrow text-[#89948c]">WHAT PREPARATION INVOLVES</p>
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
             {guide.disciplines.map((item) => (
