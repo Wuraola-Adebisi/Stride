@@ -1,21 +1,21 @@
 # Stride
 
-> Stride is a fitness preparation platform for people working towards meaningful physical goals. It helps users organise their starting context, understand training principles, explore nutrition information and record progress.
+> Stride is an early fitness-preparation product for people working towards meaningful physical goals. It helps users record their starting context, explore educational training structures, read general nutrition references and track self-reported progress.
 
 Canonical website: https://usestridelab.com
 
-## What the product covers
+## What the product currently includes
 
-- Goal-led preparation for running, triathlon, combat sports, strength and general sports performance.
+- Goal-led assessment for running, triathlon, combat sports, strength and general sports performance.
 - An optional athlete profile covering training background, current activity, schedule, environment and self-reported recovery context.
-- An AI coaching interface for general training education and preparation questions. AI output is not medical advice or a substitute for qualified coaching.
-- Food composition lookup using USDA FoodData Central when the integration is configured.
+- A coach interface that selects from built-in educational guidance responses. It is not a live generative AI coach or a substitute for qualified coaching.
+- Food search against a small built-in reference catalogue with illustrative nutrient estimates. It is not a verified or comprehensive food database.
 - A locally stored training log and descriptive progress summaries.
 - Sport-specific preparation guides that identify where specialist supervision is required.
 
 ## Important limitations
 
-Stride is an evolving product, not a healthcare provider. It does not diagnose conditions, provide medical clearance, prescribe rehabilitation or guarantee athletic outcomes. High-risk endurance and combat-sport preparation requires qualified, sport-specific professional oversight. The AI coach can be inaccurate and should not be treated as an authority. The current prototype stores assessment, athlete profile and training-log information in the user's browser; it does not provide account-based cloud synchronisation.
+Stride is an evolving product, not a healthcare provider. It does not diagnose conditions, provide medical clearance, prescribe rehabilitation or guarantee athletic outcomes. High-risk endurance and combat-sport preparation requires qualified, sport-specific professional oversight. Training structures and coach responses are general educational guidance, not validated personalised prescriptions. The current prototype stores assessment, athlete profile and training-log information in the user's browser; it does not provide account-based cloud synchronisation.
 
 ## Public pages
 
