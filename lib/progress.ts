@@ -87,7 +87,7 @@ export function getProgressInsights(entries: TrainingEntry[], now = new Date()) 
   if (review.minutesChange !== null && review.minutesChange > 20) {
     insights.push({
       title: "Weekly duration increased",
-      detail: `Recorded duration is ${review.minutesChange}% higher than last week. This comparison is descriptive, not a validated safe-load threshold. Review how you felt and avoid making another increase based on the percentage alone.`,
+      detail: `Your recorded training time was ${review.minutesChange}% higher than last week. Check how you felt during those sessions and leave room for recovery before adding more.`,
       tone: "caution",
     });
   }
