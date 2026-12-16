@@ -1,6 +1,8 @@
-# Stride
+# Stride Lab
 
-> Stride helps people prepare for fitness goals with structured training guidance, sport-specific preparation information, nutrition references and progress tracking.
+> Stride is the fitness preparation product operated by Stride Lab. Contact: contact@usestridelab.com.
+
+Stride helps people prepare for fitness goals with structured training guidance, sport-specific preparation information, nutrition references and progress tracking.
 
 Stride supports people working towards a first 5K, a longer race, strength and body-composition goals, combat-sport fitness and improved sports performance.
 
