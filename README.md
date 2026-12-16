@@ -1,41 +1,42 @@
 # Stride
 
-Stride is a global fitness preparation platform for people pursuing meaningful physical goals, from their first 5K or boxing fundamentals to strength development and sports performance.
+Stride helps people prepare for fitness goals with training structures, sport-specific guidance, nutrition references and progress tracking. It supports goals across running, strength, combat-sport fitness and general sports performance.
 
-## Product direction
+## Features
 
-- Goal-led athlete assessment and conservative starting structures
-- Contextual AI coaching for training education and preparation
-- Food composition lookup using USDA FoodData Central
-- Nutrition context for food region, dietary pattern and food avoidances
-- Local training log with weekly summaries and conservative review prompts
-- Optional athlete profile with sport history, current activity, performance benchmark, training environment and recovery context
-- Sport-specific preparation guides for road running, triathlon/Ironman, combat sports, strength/body composition and general sports performance
-- Professional discovery marketplace (planned for a later release)
-
-## Current functionality
-
-- Multi-step assessment covering goal, experience, availability, session length, equipment, readiness, optional event format, current baseline and coach access.
-- Optional food-region, dietary-pattern and food-avoidance details.
-- Goal- and experience-specific weekly training structures.
-- Sport-specific guide covering discipline demands, baseline information, preparation phases, professional oversight and key safety limits.
-- Guided coach interface using built-in, context-aware response templates. It does not call a live AI model.
-- Food search backed by a small built-in reference catalogue with illustrative nutrient estimates.
+- Goal and readiness assessment covering experience, availability, session length, equipment and event context.
+- Weekly training structures based on the selected goal and experience level.
+- Sport guides for road running, triathlon/Ironman, combat sports, strength/body composition and general sports performance.
+- Stride Coach for guidance on training structure, nutrition around sessions, recovery and weekly routines.
+- Food library with estimated energy, protein, carbohydrate and fat values for listed foods.
 - Training log for completed sessions, duration, perceived effort, notes and discomfort flags.
-- Weekly review summarising sessions, recorded minutes, average effort and changes in recorded duration.
-- Guided coach responses can take the optional athlete profile and up to 14 recent training records into account as additional user-reported context.
-- Assessment, athlete profile and training log data are currently stored in browser local storage. They are not synced to an account or database.
+- Weekly summaries of recorded sessions, minutes, average effort and changes in recorded duration.
+- Optional athlete profile covering sport background, current activity, performance references, training environment and recovery context.
 
-## Current integrations
+## How the coach and food library work
 
-Stride currently runs without external API keys. The coach selects built-in educational guidance responses using the latest user message and available assessment/progress context. Food search uses a small built-in catalogue with illustrative average nutrient values. These are temporary product-development implementations, not a live generative AI coach or a verified food-composition database. No external AI or food-data API is called by these two features.
+Stride Coach uses a rules-based guidance engine. It selects responses using the latest message and available assessment, athlete-profile and training-log context. It is not a generative AI service and does not send this information to an external AI provider.
+
+Food search uses a food catalogue maintained in the application. Nutrition figures are estimates; actual values vary by brand, variety, recipe, preparation and serving size. Food search does not call an external food database.
+
+## Data handling
+
+Assessment, athlete-profile and training-log information is saved in browser local storage. It is not synchronised to a user account or cloud database. When a user sends a coach message, the message and relevant context are sent to Stride's server to select a response. Food search terms are also processed by Stride's server. The coach and food-search routes do not send this information to external AI or food-data providers.
+
+Users can edit their profile, delete individual training records, or clear Stride's locally stored data through browser site settings. See the [Privacy Notice](https://usestridelab.com/privacy).
 
 ## Getting started
 
+Requirements: Node.js and npm.
+
 ```bash
+git clone https://github.com/Wuraola-Adebisi/Stride.git
+cd Stride
 npm install
 npm run dev
 ```
+
+Open [http://localhost:3000](http://localhost:3000).
 
 Run checks before deploying:
 
@@ -44,53 +45,42 @@ npm run typecheck
 npm run build
 ```
 
+No environment variables or external API keys are required for the current coach and food-search functionality.
+
 ## Design system
 
-- Type: Geist Sans (installed from the `geist` package, so no font request leaves the site). Headlines use the `.display` and `.heading` classes in `app/globals.css`.
-- Colour: primitives and semantic roles live in `app/globals.css` as RGB channels. `tailwind.config.ts` exposes the roles (`ground`, `surface`, `ink`, `muted`, `faint`, `line`, `field`, `brand`, `signal`, `night`, `caution`). Components use role names only. Every text role passes 4.5:1 on every surface.
-- Shape: `rounded-field` (12px), `rounded-card` (20px), `rounded-panel` (28px) and pills.
-- Photos: Unsplash images, listed once in `lib/media.ts`. Change an id there to swap a photo everywhere.
-- Shared pieces: `components/site-header.tsx`, `components/site-footer.tsx`, `components/workspace-nav.tsx` (added to every `/app` page by `app/app/layout.tsx`).
+- Type: Geist Sans from the `geist` package. Headlines use the `.display` and `.heading` classes in `app/globals.css`.
+- Colour: semantic roles are defined in `app/globals.css` and exposed through `tailwind.config.ts`.
+- Shape: `rounded-field`, `rounded-card`, `rounded-panel` and pill styles.
+- Photos: image references are maintained in `lib/media.ts`.
+- Shared components: `components/site-header.tsx`, `components/site-footer.tsx` and `components/workspace-nav.tsx`.
 
 ## Stack
 
 - Next.js App Router
-- React + TypeScript
+- React and TypeScript
 - Tailwind CSS
-- Geist Sans via the `geist` package
-- Built-in guided response logic (temporary; no external AI provider)
-- Built-in food reference catalogue (temporary; estimates only)
+- Geist Sans
+- Rules-based coach guidance
+- Application-managed food catalogue
 
-## Safety and data handling
+## Safety
 
-Stride is a fitness education product, not a medical service. It does not diagnose, provide medical clearance, calculate an ideal body weight or prescribe clinical nutrition. High-risk endurance and combat-sport preparation require qualified in-person oversight.
+Stride provides general fitness information. It does not diagnose conditions, provide medical clearance, prescribe rehabilitation or provide clinical nutrition advice. High-risk endurance events and combat-sport competition require qualified, sport-specific coaching and appropriate healthcare oversight.
 
-The current guided coach processes the latest message and available assessment, athlete profile and training-log context on Stride's server to select a built-in response. It does not currently transmit those details to an external AI provider. Athlete profile fields may include sport background, current activity, weekly training, an optional performance benchmark, training environment, preferred time, sleep range, perceived recovery, life demands and practical constraints. Training records may include session dates, activity descriptions, duration, perceived effort, notes and discomfort flags. The current prototype stores assessment details in browser local storage and does not provide account-level data controls or cloud synchronisation.
+Training structures are starting points to review against the user's experience, equipment, environment and recovery. Weekly progress summaries describe user-recorded activity; they are not clinical assessments or validated training-load prescriptions.
 
-Weekly comparisons are descriptive and are not validated clinical assessments or training-load prescriptions. Progress records are stored locally in this browser and can be deleted from the progress interface.
+## Operations
 
-The current application has no durable API rate limiting or authentication. Before a public launch, add user authentication, abuse protection and provider usage limits, then review privacy, retention and consent flows.
+The API routes are publicly accessible and currently have no user authentication or durable rate limiting. Add abuse protection and request limits before directing substantial public traffic to the endpoints.
 
-## Production domain and search indexing
+## Search and metadata
 
-The canonical production domain is `https://usestridelab.com`. The application uses Next.js server-rendered route metadata rather than a hand-authored `index.html`; this allows crawlers to receive page titles, descriptions, canonical URLs, structured data and social metadata in the initial HTML response.
+The canonical domain is [https://usestridelab.com](https://usestridelab.com).
 
-Search-discovery files and metadata:
 - `/robots.txt` allows public crawling and blocks API routes.
-- `/sitemap.xml` lists the public, indexable pages: the homepage, privacy notice and terms.
-- `/llms.txt` provides a concise, factual product description and links for AI systems.
-- The root layout publishes Organization, WebSite and SoftwareApplication JSON-LD.
-- The homepage, privacy notice and terms have page-specific metadata and canonical URLs.
-- The interactive `/app/*` workspace is marked `noindex, nofollow` because it contains user-specific tools and browser-local data.
-- A branded Open Graph image, SVG icon and web app manifest are generated by Next.js.
-
-### Connect the domain in Vercel
-
-1. Open the Vercel project connected to this repository and add `usestridelab.com` under Settings → Domains.
-2. Add the DNS records Vercel displays at your domain registrar. Vercel commonly uses an A record for the apex and a CNAME for `www`, but use the exact values shown in the project because they can vary.
-3. Set `usestridelab.com` as the primary domain and configure `www.usestridelab.com` to redirect to it.
-4. Wait for Vercel to verify the records and issue HTTPS. Do not remove existing mail-related MX, SPF, DKIM or DMARC records when editing DNS.
-5. Once live, verify `https://usestridelab.com/robots.txt`, `https://usestridelab.com/sitemap.xml` and `https://usestridelab.com/llms.txt`.
-6. Add the domain property in Google Search Console, verify ownership using its DNS TXT record, and submit `https://usestridelab.com/sitemap.xml`. Request indexing for the homepage after the deployment is live.
-
-Search engines decide when and whether to index pages. Sitemap submission and crawl permissions do not guarantee rankings or inclusion in AI-generated answers. Keep public pages useful, current and accessible without client-side JavaScript wherever possible.
+- `/sitemap.xml` lists the homepage, privacy notice and terms.
+- `/llms.txt` describes the product and links to its public pages.
+- Public pages have route-specific metadata and canonical URLs.
+- The interactive `/app/*` workspace is marked `noindex, nofollow`.
+- The root layout publishes Organization, WebSite and SoftwareApplication structured data.
