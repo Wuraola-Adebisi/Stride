@@ -77,7 +77,7 @@ export default function Home() {
             </div>
 
             <div className="hero-reveal relative h-[420px] overflow-hidden rounded-panel sm:h-[540px] lg:h-auto lg:min-h-[620px]">
-              <Photo name="sprintStart" priority sizes="(min-width: 1024px) 50vw, 100vw" className="absolute inset-0 h-full w-full" />
+              <Photo name="sprintStart" priority sizes="(min-width: 1024px) 50vw, 100vw" className="absolute inset-0 h-full w-full hero-photo-motion" />
               <div className="absolute inset-0 bg-gradient-to-t from-night/60 via-transparent to-transparent" />
               <nav aria-label="Workspace tools" className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6">
                 <ul className="flex flex-wrap gap-2">
@@ -134,7 +134,7 @@ export default function Home() {
           </div>
           <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {tools.map((tool) => (
-              <li key={tool.href}>
+              <li key={tool.href} className="motion-card">
                 <Link href={tool.href} className="group relative block h-[240px] overflow-hidden rounded-card sm:h-[340px]">
                   <Photo name={tool.photo} sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="absolute inset-0 h-full w-full transition-transform duration-500 ease-standard group-hover:scale-[1.04]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/10 to-transparent" />
