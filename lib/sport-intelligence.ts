@@ -32,7 +32,7 @@ const running: SportIntelligence = {
 
 const triathlon: SportIntelligence = {
   title: "Triathlon and Ironman",
-  demand: "Triathlon combines three disciplines with different technical, physiological and equipment demands. An Ironman is an extreme endurance event; it is not a beginner programme that can safely be assembled from a generic weekly template.",
+  demand: "Triathlon combines three disciplines with different technical, physiological and equipment demands. Ironman preparation requires extensive, discipline-specific training and in-person coaching, particularly for a first event.",
   disciplines: [
     { name: "Swimming", purpose: "Develop water confidence, technique, continuous swimming capacity and open-water skills where relevant." },
     { name: "Cycling", purpose: "Build bike handling, sustainable riding capacity, equipment familiarity and fuelling practice." },
