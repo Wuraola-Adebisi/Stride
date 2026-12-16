@@ -100,3 +100,29 @@ input::placeholder, textarea::placeholder { color: rgb(var(--color-faint)); }
   .hero-rise, .hero-rise-2, .hero-rise-3, .hero-reveal { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+
+/* Scroll-led motion: subtle entrances, staggered cards and restrained image movement. */
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(18px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.scroll-reveal { --reveal-delay: 0ms; }
+.motion-ready .scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .75s cubic-bezier(.2,.8,.2,1), transform .75s cubic-bezier(.2,.8,.2,1);
+  transition-delay: var(--reveal-delay);
+}
+.motion-ready .scroll-reveal.is-visible { opacity: 1; transform: none; }
+.scroll-reveal.is-visible .motion-card { animation: card-enter .65s cubic-bezier(.2,.8,.2,1) both; }
+.scroll-reveal.is-visible .motion-card:nth-child(1) { animation-delay: .04s; }
+.scroll-reveal.is-visible .motion-card:nth-child(2) { animation-delay: .12s; }
+.scroll-reveal.is-visible .motion-card:nth-child(3) { animation-delay: .2s; }
+.scroll-reveal.is-visible .motion-card:nth-child(4) { animation-delay: .28s; }
+.scroll-reveal.is-visible .motion-card:nth-child(5) { animation-delay: .36s; }
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready .scroll-reveal, .motion-ready .scroll-reveal.is-visible {
+    opacity: 1; transform: none; transition: none;
+  }
+  .scroll-reveal.is-visible .motion-card { animation: none; }
+}
