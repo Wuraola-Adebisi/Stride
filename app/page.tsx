@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const heroLinks = [
   { href: "/app/plan", label: "Weekly plan" },
   { href: "/app/sport-guide", label: "Sport guide" },
-  { href: "/app/nutrition", label: "Food reference" },
+  { href: "/app/nutrition", label: "Food library" },
   { href: "/app/progress", label: "Training log" },
 ];
 
