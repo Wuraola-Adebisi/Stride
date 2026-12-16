@@ -21,7 +21,7 @@ export function Steps() {
         const isOpen = open === index;
         const id = `step-${index}`;
         return (
-          <li key={step.title} className="border-b border-line">
+          <li key={step.title} className="motion-card border-b border-line">
             <h3>
               <button type="button" onClick={() => setOpen(isOpen ? -1 : index)} aria-expanded={isOpen} aria-controls={id} className="flex min-h-[72px] w-full items-center gap-5 py-4 text-left">
                 <span className="tabular w-7 text-sm text-faint">{String(index + 1).padStart(2, "0")}</span>
