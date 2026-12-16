@@ -72,7 +72,7 @@ export default function SportGuidePage() {
           <Link href="/app/coach" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-medium text-white hover:bg-brand-deep">Discuss my preparation <ArrowRight size={16}/></Link>
           <Link href="/app/profile" className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3.5 text-sm font-medium text-brand">Complete athlete profile</Link>
         </div>
-        <p className="mt-6 text-sm leading-5 text-faint">This guide is educational. It does not calculate event readiness or create a validated training prescription. Your coach and healthcare professionals should guide high-risk or medically complex preparation.</p>
+        <p className="mt-6 text-sm leading-5 text-faint">Use this guide alongside advice from a qualified coach, especially for high-risk events or medically complex preparation.</p>
       </div>
     </main>
   );
