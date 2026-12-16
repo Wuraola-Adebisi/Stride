@@ -40,5 +40,5 @@ export async function GET(request: Request) {
       { name: "Total lipid (fat)", amount: food.fat, unit: "g" }
     ]
   }));
-  return NextResponse.json({ foods, source: "Stride Food Library", note: "Illustrative average values only. Actual nutrition varies with variety, recipe, preparation and portion size. Figures are estimates and are not a personalised meal plan." });
+  return NextResponse.json({ foods, source: "Stride Food Library", note: "Nutrition values are estimates and vary with variety, recipe, preparation and portion size. Use them as a guide, not a personalised meal plan." });
 }
