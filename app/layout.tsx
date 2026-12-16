@@ -50,7 +50,7 @@ const structuredData = {
       name: "Stride",
       url: siteUrl,
       logo: `${siteUrl}/icon.svg`,
-      description: "A fitness preparation platform for personal goals, training structure, nutrition context and progress guidance.",
+      description: "Training guidance, nutrition information and progress tracking for your next fitness goal.",
     },
     {
       "@type": "WebSite",
@@ -67,7 +67,7 @@ const structuredData = {
       url: siteUrl,
       applicationCategory: "HealthApplication",
       operatingSystem: "Web",
-      description: "A fitness preparation platform combining goal assessment, training guidance, nutrition information and progress tracking.",
+      description: "Plan your training, explore nutrition information and track progress towards your next fitness goal.",
       publisher: { "@id": `${siteUrl}/#organization` },
     },
   ],
