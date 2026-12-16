@@ -15,7 +15,7 @@ Stride helps people prepare for fitness goals with training structures, sport-sp
 
 ## How the coach and food library work
 
-Stride Coach uses a rules-based guidance engine. It selects responses using the latest message and available assessment, athlete-profile and training-log context. It is not a generative AI service and does not send this information to an external AI provider.
+Stride Coach uses a rules-based guidance engine to select responses using the latest message and available assessment, athlete-profile and training-log context. Coach information is processed by Stride's server and is not sent to an external AI provider.
 
 Food search uses a food catalogue maintained in the application. Nutrition figures are estimates; actual values vary by brand, variety, recipe, preparation and serving size. Food search does not call an external food database.
 
