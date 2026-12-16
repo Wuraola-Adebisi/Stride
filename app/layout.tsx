@@ -47,7 +47,9 @@ const structuredData = {
     {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
-      name: "Stride",
+      name: "Stride Lab",
+      alternateName: "Stride",
+      email: "contact@usestridelab.com",
       url: siteUrl,
       logo: `${siteUrl}/icon.svg`,
       description: "Training guidance, nutrition information and progress tracking for your next fitness goal.",
