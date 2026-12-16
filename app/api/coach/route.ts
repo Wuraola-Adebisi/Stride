@@ -38,5 +38,5 @@ export async function POST(request: Request) {
   const safeProgress = progress.filter((entry) => entry && typeof entry.date === "string" && typeof entry.activity === "string" && Number.isFinite(entry.durationMinutes) && Number.isFinite(entry.effort) && typeof entry.discomfort === "boolean").map((entry) => ({ date: entry.date.slice(0, 10), activity: entry.activity.slice(0, 80), durationMinutes: Math.max(0, Math.min(600, entry.durationMinutes)), effort: Math.max(1, Math.min(10, entry.effort)), notes: typeof entry.notes === "string" ? entry.notes.slice(0, 160) : "", discomfort: entry.discomfort }));
   const latestQuestion = [...messages].reverse().find((message) => message.role === "user")?.content || "";
   const answer = buildGuidance(latestQuestion, context, profileContext, safeProgress);
-  return NextResponse.json({ answer, mode: "guided", source: "Stride built-in guidance" });
+  return NextResponse.json({ answer, mode: "guided", source: "Stride Coach" });
 }
