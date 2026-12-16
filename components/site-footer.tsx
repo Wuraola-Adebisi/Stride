@@ -3,7 +3,7 @@ import { Logo } from "@/components/logo";
 
 const groups = [
   { title: "Get started", links: [["/app", "Assessment"], ["/app/plan", "Weekly structure"], ["/app/sport-guide", "Sport guide"]] },
-  { title: "Workspace", links: [["/app/coach", "Guided coach"], ["/app/nutrition", "Food reference"], ["/app/progress", "Training log"], ["/app/profile", "Athlete profile"]] },
+  { title: "Workspace", links: [["/app/coach", "Stride Coach"], ["/app/nutrition", "Food library"], ["/app/progress", "Training log"], ["/app/profile", "Athlete profile"]] },
   { title: "Legal", links: [["/privacy", "Privacy notice"], ["/terms", "Terms of use"]] },
 ];
 
