@@ -107,6 +107,8 @@ input::placeholder, textarea::placeholder { color: rgb(var(--color-faint)); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .scroll-reveal { --reveal-delay: 0ms; }
+@keyframes hero-drift { from { transform: scale(1.025) translate3d(0, 0, 0); } to { transform: scale(1.075) translate3d(-.6%, -.4%, 0); } }
+.hero-photo-motion { animation: hero-drift 22s ease-in-out 1s 1 alternate both; }
 .motion-ready .scroll-reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -124,5 +126,5 @@ input::placeholder, textarea::placeholder { color: rgb(var(--color-faint)); }
   .motion-ready .scroll-reveal, .motion-ready .scroll-reveal.is-visible {
     opacity: 1; transform: none; transition: none;
   }
-  .scroll-reveal.is-visible .motion-card { animation: none; }
+  .scroll-reveal.is-visible .motion-card, .hero-photo-motion { animation: none; }
 }
