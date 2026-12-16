@@ -8,6 +8,7 @@ import { GoalShowcase } from "@/components/home/goal-showcase";
 import { Steps } from "@/components/home/steps";
 import { Questions } from "@/components/home/questions";
 import type { MediaKey } from "@/lib/media";
+import { ScrollReveal } from "@/components/home/scroll-reveal";
 
 export const metadata: Metadata = {
   title: "Training plans for your next race, fight or lift",
@@ -96,15 +97,18 @@ export default function Home() {
 
       {/* Goals */}
       <section id="goals" className="shell scroll-mt-4 pb-16 pt-[var(--section-space)] md:pb-24">
-        <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-end">
-          <h2 className="display text-[44px] sm:text-[64px]">Pick a goal, and the week takes its shape</h2>
-          <p className="max-w-sm text-[17px] leading-7 text-muted lg:justify-self-end">Different goals load the body differently. The plan should know which one you picked.</p>
-        </div>
-        <GoalShowcase />
+        <ScrollReveal>
+          <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-end">
+            <h2 className="display text-[44px] sm:text-[64px]">Pick a goal, and the week takes its shape</h2>
+            <p className="max-w-sm text-[17px] leading-7 text-muted lg:justify-self-end">Different goals load the body differently. The plan should know which one you picked.</p>
+          </div>
+          <GoalShowcase />
+        </ScrollReveal>
       </section>
 
       {/* How it works */}
       <section id="how-it-works" className="shell scroll-mt-4 border-t border-line pb-[var(--section-space)] pt-[var(--section-space)]">
+        <ScrollReveal>
         <div className="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
           <div>
             <h2 className="display text-[44px] sm:text-[64px]">From first answer to logged session</h2>
@@ -118,11 +122,12 @@ export default function Home() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </section>
 
       {/* Tools */}
       <section id="tools" className="shell scroll-mt-4">
-        <div className="rounded-panel bg-surface p-4 shadow-panel sm:p-8">
+        <ScrollReveal className="rounded-panel bg-surface p-4 shadow-panel sm:p-8">
           <div className="flex flex-wrap items-end justify-between gap-5 px-2 pt-2 sm:px-0 sm:pt-0">
             <h2 className="display max-w-xl text-[40px] sm:text-[52px]">One workspace for the whole build-up</h2>
             <Link href="/app/plan" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-white transition-colors duration-150 hover:bg-brand">Open the workspace <ArrowUpRight size={16} aria-hidden="true" /></Link>
@@ -140,12 +145,12 @@ export default function Home() {
             ))}
           </ul>
           <p className="mt-6 px-2 text-[15px] leading-6 text-muted sm:ml-auto sm:max-w-sm sm:px-0 sm:text-right">Plan, fuel and track your training in one place.</p>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Safety band, split photo */}
       <section className="section shell" aria-labelledby="safety-heading">
-        <div className="on-dark relative overflow-hidden rounded-panel bg-night">
+        <ScrollReveal className="on-dark relative overflow-hidden rounded-panel bg-night">
           <div className="grid h-[560px] grid-cols-2 sm:h-[600px]">
             <Photo name="laneNumbers" decorative sizes="50vw" className="h-full w-full" />
             <Photo name="liftWoman" decorative sizes="50vw" className="h-full w-full" />
@@ -158,17 +163,17 @@ export default function Home() {
             </p>
             <Link href="/app" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-signal px-6 text-[15px] font-medium text-ink transition-transform duration-150 hover:-translate-y-0.5">Check your readiness</Link>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Questions */}
       <section id="questions" className="shell scroll-mt-4 pb-[var(--section-space)]">
-        <Questions />
+        <ScrollReveal><Questions /></ScrollReveal>
       </section>
 
       {/* Closing banner */}
       <section className="shell pb-4" aria-labelledby="cta-heading">
-        <div className="on-dark relative overflow-hidden rounded-panel bg-brand">
+        <ScrollReveal className="on-dark relative overflow-hidden rounded-panel bg-brand">
           <Photo name="blueTrack" decorative sizes="100vw" className="absolute inset-0 h-full w-full opacity-40" />
           <div className="relative flex flex-col items-start gap-8 px-6 py-16 sm:px-12 md:flex-row md:items-end md:justify-between md:py-20">
             <h2 id="cta-heading" className="display max-w-2xl text-[44px] text-white sm:text-[64px]">Your start line is a few questions away</h2>
@@ -177,7 +182,7 @@ export default function Home() {
               <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-white transition-transform duration-200 group-hover:translate-x-0.5"><ArrowRight size={18} aria-hidden="true" /></span>
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       <SiteFooter />
