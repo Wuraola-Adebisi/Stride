@@ -32,7 +32,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-white/15 pt-6 text-sm text-white/60 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} Stride</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2"><p>© {new Date().getFullYear()} Stride Lab</p><a href="mailto:contact@usestridelab.com" className="transition-colors hover:text-signal">contact@usestridelab.com</a></div>
           <p>Fitness education, not medical advice.</p>
         </div>
       </div>
