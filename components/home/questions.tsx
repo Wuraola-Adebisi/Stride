@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 
 const questions = [
   { q: "Is Stride a coach?", a: "Stride helps you build a starting structure, understand what your goal demands and review your training. For a first bout or a triathlon, prepare with a qualified coach who can guide you in person." },
-  { q: "What if I have an injury or a health concern?", a: "Tell us in the readiness step. If you report a concern or are unsure whether exercise is suitable, Stride will pause the training schedule and recommend a conversation with a qualified healthcare professional. Stride does not diagnose or provide medical clearance." },
+  { q: "What if I have an injury or a health concern?", a: "Tell us in the readiness step. If you report a concern or are unsure whether exercise is suitable, Stride pauses the training schedule and recommends speaking with a qualified healthcare professional." },
   { q: "Where does my information go?", a: "Your assessment, profile and training log are saved in your browser. When you use Stride Coach or search the food library, the information needed to respond is processed on Stride's server. Read the Privacy Notice for details." },
   { q: "Will it give me a meal plan?", a: "The food library provides estimated nutrition information for individual foods; it does not create meal plans. For personalised fuelling or weight-class nutrition, work with a qualified sports dietitian." },
   { q: "How long is the assessment?", a: "Four short steps: your goal, your starting point, your week and a readiness check. The extra details are optional, and you can update your answers later." },
