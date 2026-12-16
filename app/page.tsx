@@ -154,7 +154,7 @@ export default function Home() {
           <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
             <h2 id="safety-heading" className="display max-w-3xl text-[44px] sm:text-[72px]">Ambitious, never reckless</h2>
             <p className="mt-6 max-w-xl text-[17px] leading-7 text-white/85">
-              Stride won&apos;t diagnose pain, clear you to train, or write a fight camp or weight cut. When a goal needs a qualified coach or clinician, it says so and holds back the schedule.
+              Some goals need more than a general plan. For triathlon, Ironman and first-bout preparation, Stride points you to qualified coaches. If you report a health concern, it pauses the training schedule and directs you to a healthcare professional.
             </p>
             <Link href="/app" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-signal px-6 text-[15px] font-medium text-ink transition-transform duration-150 hover:-translate-y-0.5">Check your readiness</Link>
           </div>
