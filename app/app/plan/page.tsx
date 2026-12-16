@@ -50,8 +50,8 @@ export default function PlanPage() {
             </aside>
           </div>
         </>}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-7"><Link href="/app" className="inline-flex min-h-11 items-center text-sm font-medium text-muted hover:text-ink">Edit assessment</Link><span className="text-sm text-faint">Saved on this device · Not synced to an account</span></div>
-        <p className="mt-8 max-w-3xl text-sm leading-6 text-faint">Stride's current programme templates are educational starting points. They are not medical advice, medical clearance, or a substitute for a qualified coach. The current build does not calculate personalised calorie targets, ideal body weight, event readiness or sport-specific periodisation.</p>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-7"><Link href="/app" className="inline-flex min-h-11 items-center text-sm font-medium text-muted hover:text-ink">Edit assessment</Link><span className="text-sm text-faint">Saved on this device</span></div>
+        <p className="mt-8 max-w-3xl text-sm leading-6 text-faint">Use this structure as a guide and adapt it to your ability, equipment and recovery. For event-specific coaching, high-risk goals or health concerns, work with qualified professionals.</p>
       </div>
     </main>
   );
