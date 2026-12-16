@@ -108,7 +108,7 @@ export default function Home() {
         <div className="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
           <div>
             <h2 className="display text-[44px] sm:text-[64px]">From first answer to logged session</h2>
-            <p className="mt-6 max-w-md text-[17px] leading-7 text-muted">Four steps, in this order. Nothing is sent to an account. Your answers stay in this browser.</p>
+            <p className="mt-6 max-w-md text-[17px] leading-7 text-muted">Answer a few questions, review your starting structure, then track the work as you go.</p>
             <Photo name="sparring" sizes="(min-width: 1024px) 460px, 100vw" className="mt-10 hidden h-[300px] w-full max-w-[460px] rounded-panel lg:block" />
           </div>
           <div>
@@ -139,7 +139,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 px-2 text-[15px] leading-6 text-muted sm:ml-auto sm:max-w-sm sm:px-0 sm:text-right">The coach and food search answer from built-in guidance and a small reference catalogue. Both say so on screen.</p>
+          <p className="mt-6 px-2 text-[15px] leading-6 text-muted sm:ml-auto sm:max-w-sm sm:px-0 sm:text-right">Plan, fuel and track your training in one place.</p>
         </div>
       </section>
 
