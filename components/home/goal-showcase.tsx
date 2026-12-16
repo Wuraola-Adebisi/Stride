@@ -17,7 +17,7 @@ export function GoalShowcase() {
     <>
       {/* Desktop: one featured goal, the next two beside it, arrows to move through */}
       <div className="mt-12 hidden gap-4 lg:grid lg:grid-cols-[1.25fr_1fr]">
-        <Link href={`/app?goal=${feature.id}`} className="group relative block h-[440px] overflow-hidden rounded-panel" aria-live="polite">
+        <Link href={`/app?goal=${feature.id}`} className="motion-card group relative block h-[440px] overflow-hidden rounded-panel" aria-live="polite">
           <Photo name={feature.photo} sizes="(min-width: 1024px) 680px, 100vw" className="absolute inset-0 h-full w-full transition-transform duration-500 ease-standard group-hover:scale-[1.03]" />
           <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/10 to-transparent" />
           <ul className="absolute left-5 top-5 flex flex-wrap gap-2">
@@ -34,7 +34,7 @@ export function GoalShowcase() {
         <div className="flex flex-col">
           <div className="grid flex-1 grid-cols-2 gap-4">
             {rest.map((goal) => (
-              <button key={goal.id} type="button" onClick={() => setActive(homeGoals.indexOf(goal))} className="group relative overflow-hidden rounded-panel text-left" aria-label={`Show ${goal.title}`}>
+              <button key={goal.id} type="button" onClick={() => setActive(homeGoals.indexOf(goal))} className="motion-card group relative overflow-hidden rounded-panel text-left" aria-label={`Show ${goal.title}`}>
                 <Photo name={goal.photo} sizes="300px" className="absolute inset-0 h-full w-full transition-transform duration-500 ease-standard group-hover:scale-[1.04]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-night/75 to-transparent" />
                 <span className="heading absolute inset-x-5 bottom-5 text-2xl text-white">{goal.title}</span>
@@ -54,7 +54,7 @@ export function GoalShowcase() {
       {/* Mobile and tablet: swipeable rail of every goal */}
       <ul className="rail -mx-4 mt-10 flex gap-3 overflow-x-auto px-4 sm:-mx-8 sm:px-8 lg:hidden">
         {homeGoals.map((goal) => (
-          <li key={goal.id} className="w-[82%] shrink-0 sm:w-[46%]">
+          <li key={goal.id} className="motion-card w-[82%] shrink-0 sm:w-[46%]">
             <Link href={`/app?goal=${goal.id}`} className="relative block h-[420px] overflow-hidden rounded-panel">
               <Photo name={goal.photo} sizes="(min-width: 640px) 46vw, 82vw" className="absolute inset-0 h-full w-full" />
               <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/20 to-transparent" />
