@@ -1,44 +1,57 @@
 # Stride Lab
 
-> Stride is the fitness preparation product operated by Stride Lab. Contact: contact@usestridelab.com.
+> Stride is the fitness preparation product operated by Stride Lab. Company contact: contact@usestridelab.com. Website: https://usestridelab.com/.
 
-Stride helps people prepare for fitness goals with structured training guidance, sport-specific preparation information, nutrition references and progress tracking.
+## Product overview
 
-Stride supports people working towards a first 5K, a longer race, strength and body-composition goals, combat-sport fitness and improved sports performance.
+Stride is a web-based fitness preparation platform. It helps people turn a physical goal, their experience and their available training time into a starting weekly training structure, then explore sport-specific preparation information and record training activity.
 
-## What you can do
+Stride is intended for people preparing for goals such as a first 5K, a longer running event, strength development, body recomposition, combat-sport fitness and improved sports performance. It is particularly relevant to beginners and people who want more structure around a fitness goal.
 
-- Complete a goal and readiness assessment.
-- Get a weekly training structure based on your goal, experience and available time.
-- Read preparation guides for running, triathlon, combat sports, strength and general sports performance.
-- Use Stride Coach for guidance on training structure, nutrition around sessions, recovery and weekly routines.
-- Search the food library for estimated nutrition information.
-- Keep a training log and review weekly activity.
-- Add an athlete profile with training background, schedule, environment and recovery context.
+Stride is a preparation and organisation tool. It is not a medical service, a substitute for an in-person coach, or a guarantee of athletic results.
+
+## Current product features
+
+- Goal and readiness assessment covering the person's goal, experience, available days, session duration, equipment and relevant preparation context.
+- Starting weekly training structure based on assessment answers.
+- Sport-specific guides covering running, triathlon and Ironman preparation, combat sports, strength and general sports performance.
+- Stride Coach, a rules-based guidance feature for general questions about training structure, nutrition, recovery and weekly routines.
+- Food Library, a built-in catalogue with estimated nutrition information for listed foods and serving sizes.
+- Athlete profile for recording training background, schedule, environment and self-reported recovery context.
+- Training log for recording completed sessions and reviewing basic weekly activity summaries.
+
+## Current AI and technology status
+
+The current Stride Coach uses deterministic, rules-based application logic. It is not currently connected to an external large language model or AI inference provider. Stride does not currently use foundation-model inference, model fine-tuning, computer vision or movement analysis.
+
+Stride Lab plans to evaluate managed foundation-model services, including Amazon Bedrock, for a future context-aware coaching experience. That integration is planned and is not currently deployed. No NVIDIA model, NIM service or GPU inference infrastructure is currently integrated into Stride.
+
+The current product stores assessment, athlete profile and training-log information in browser storage. It does not currently provide user accounts or cloud-synchronised training history. Coach and food-library requests are processed by Stride's application server using the current built-in logic and catalogue.
 
 ## Guidance and safety
 
-Stride provides general fitness information and does not diagnose conditions or provide medical clearance. Training structures are starting points to review against your ability, experience, equipment and recovery. High-risk endurance events and combat-sport competition require qualified, sport-specific coaching and appropriate healthcare oversight.
+Stride provides general fitness information and starting structures, not medical advice, diagnosis or medical clearance. Training structures must be reviewed against the individual's ability, experience, equipment, health and recovery. High-demand endurance events, triathlon and Ironman preparation, and combat-sport competition require qualified, sport-specific coaching and appropriate healthcare oversight.
 
 Food information is estimated and varies by product, recipe and serving size. It is not a personalised meal plan or clinical nutrition advice.
 
-## Information and privacy
+## Privacy and data handling
 
-Assessment, athlete profile and training-log information are saved in the browser where you use Stride. When you use Stride Coach or search the food library, the information needed to respond is processed by Stride's server. These features do not send information to an external AI or food-data provider. See the [Privacy Notice](https://usestridelab.com/privacy) for details.
+Assessment, athlete profile and training-log information are saved in the browser where the person uses Stride. The current coach and food-library features process the information needed to respond on Stride's server. These features do not currently send information to an external AI model provider or external food-data provider. See the Privacy Notice for the current data-handling details.
 
 ## Public pages
 
-- [Home](https://usestridelab.com/)
-- [How it works](https://usestridelab.com/#how-it-works)
-- [Privacy Notice](https://usestridelab.com/privacy)
-- [Terms of Use](https://usestridelab.com/terms)
+- Home: https://usestridelab.com/
+- About Stride Lab: https://usestridelab.com/about
+- How it works: https://usestridelab.com/#how-it-works
+- Privacy Notice: https://usestridelab.com/privacy
+- Terms of Use: https://usestridelab.com/terms
 
-## Workspace
+## Workspace pages
 
-- [Assessment](https://usestridelab.com/app)
-- [Training structure](https://usestridelab.com/app/plan)
-- [Sport guide](https://usestridelab.com/app/sport-guide)
-- [Stride Coach](https://usestridelab.com/app/coach)
-- [Food library](https://usestridelab.com/app/nutrition)
-- [Progress](https://usestridelab.com/app/progress)
-- [Athlete profile](https://usestridelab.com/app/profile)
+- Assessment: https://usestridelab.com/app
+- Training structure: https://usestridelab.com/app/plan
+- Sport guide: https://usestridelab.com/app/sport-guide
+- Stride Coach: https://usestridelab.com/app/coach
+- Food library: https://usestridelab.com/app/nutrition
+- Progress: https://usestridelab.com/app/progress
+- Athlete profile: https://usestridelab.com/app/profile
