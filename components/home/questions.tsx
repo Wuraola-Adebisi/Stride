@@ -1,8 +1,3 @@
-"use client";
-
-import { useState } from "react";
-import { ChevronDown } from "lucide-react";
-
 const questions = [
   { q: "Is Stride a coach?", a: "Stride helps you build a starting structure, understand what your goal demands and review your training. For a first bout or a triathlon, prepare with a qualified coach who can guide you in person." },
   { q: "What if I have an injury or a health concern?", a: "Tell us in the readiness step. If you report a concern or are unsure whether exercise is suitable, Stride pauses the training schedule and recommends speaking with a qualified healthcare professional." },
@@ -12,7 +7,6 @@ const questions = [
 ];
 
 export function Questions() {
-  const [open, setOpen] = useState<number | null>(0);
   return (
     <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
       <div>
@@ -20,14 +14,14 @@ export function Questions() {
         <h2 className="display mt-4 text-[44px] sm:text-[64px]">Questions, answered</h2>
       </div>
       <div className="divide-y divide-line border-y border-line">
-        {questions.map((item, index) => (
-          <div key={item.q}>
-            <button type="button" onClick={() => setOpen(open === index ? null : index)} aria-expanded={open === index} className="flex min-h-[76px] w-full items-center justify-between gap-5 py-5 text-left">
+        {questions.map((item) => (
+          <details key={item.q} className="group">
+            <summary className="flex min-h-[76px] cursor-pointer list-none items-center justify-between gap-5 py-5 text-left [&::-webkit-details-marker]:hidden">
               <span className="text-base font-medium">{item.q}</span>
-              <ChevronDown size={18} className={`shrink-0 transition-transform ${open === index ? "rotate-180" : ""}`} />
-            </button>
-            {open === index && <p className="max-w-2xl pb-6 text-sm leading-7 text-muted">{item.a}</p>}
-          </div>
+              <span aria-hidden="true" className="text-faint transition-transform group-open:rotate-180">⌄</span>
+            </summary>
+            <p className="max-w-2xl pb-6 text-sm leading-7 text-muted">{item.a}</p>
+          </details>
         ))}
       </div>
     </div>
