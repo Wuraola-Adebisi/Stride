@@ -12,6 +12,13 @@ export const metadata: Metadata = {
     description: "The company and product behind Stride, a goal-led fitness preparation platform.",
     url: "/about",
     type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Stride: prepare for what moves you" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Stride Lab",
+    description: "The company and product behind Stride, a goal-led fitness preparation platform.",
+    images: ["/opengraph-image"],
   },
 };
 
