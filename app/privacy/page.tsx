@@ -1,7 +1,26 @@
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
-export const metadata = { title: "Privacy Notice", description: "How Stride Lab collects, uses and stores information when you use Stride.", alternates: { canonical: "/privacy" } };
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Privacy Notice",
+  description: "How Stride Lab collects, uses and stores information when you use Stride.",
+  alternates: { canonical: "/privacy" },
+  openGraph: {
+    title: "Privacy Notice | Stride",
+    description: "How Stride Lab collects, uses and stores information when you use Stride.",
+    url: "/privacy",
+    type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Stride: prepare for what moves you" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Notice | Stride",
+    description: "How Stride Lab collects, uses and stores information when you use Stride.",
+    images: ["/opengraph-image"],
+  },
+};
 
 export default function PrivacyPage() {
   return (
