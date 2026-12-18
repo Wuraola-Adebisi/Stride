@@ -3,7 +3,7 @@ import "./globals.css";
 import { GeistSans } from "geist/font/sans";
 import { CookieNotice } from "@/components/cookie-notice";
 
-const siteUrl = "https://usestridelab.com";
+const siteUrl = "https://www.usestridelab.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -17,7 +17,6 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" },
   category: "health and fitness",
-  alternates: { languages: { "en": "/" } },
   openGraph: {
     title: "Stride: prepare for what moves you",
     description:
