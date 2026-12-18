@@ -1,7 +1,26 @@
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
-export const metadata = { title: "Terms of Use", description: "Terms for using Stride's fitness planning and progress tools.", alternates: { canonical: "/terms" } };
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms of Use",
+  description: "Terms for using Stride's fitness planning and progress tools.",
+  alternates: { canonical: "/terms" },
+  openGraph: {
+    title: "Terms of Use | Stride",
+    description: "Terms for using Stride's fitness planning and progress tools.",
+    url: "/terms",
+    type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Stride: prepare for what moves you" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Use | Stride",
+    description: "Terms for using Stride's fitness planning and progress tools.",
+    images: ["/opengraph-image"],
+  },
+};
 
 export default function TermsPage() {
   return (
