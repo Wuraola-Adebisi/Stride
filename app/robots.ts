@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = "https://usestridelab.com";
+const siteUrl = "https://www.usestridelab.com";
 
 export default function robots(): MetadataRoute.Robots {
   return {
