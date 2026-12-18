@@ -1,6 +1,6 @@
 # Stride Lab
 
-> Stride is the fitness preparation product operated by Stride Lab. Company contact: contact@usestridelab.com. Website: https://usestridelab.com/.
+> Stride is the fitness preparation product operated by Stride Lab. Company contact: contact@usestridelab.com. Website: https://www.usestridelab.com/.
 
 ## Product overview
 
@@ -40,18 +40,18 @@ Assessment, athlete profile and training-log information are saved in the browse
 
 ## Public pages
 
-- Home: https://usestridelab.com/
-- About Stride Lab: https://usestridelab.com/about
-- How it works: https://usestridelab.com/#how-it-works
-- Privacy Notice: https://usestridelab.com/privacy
-- Terms of Use: https://usestridelab.com/terms
+- Home: https://www.usestridelab.com/
+- About Stride Lab: https://www.usestridelab.com/about
+- How it works: https://www.usestridelab.com/#how-it-works
+- Privacy Notice: https://www.usestridelab.com/privacy
+- Terms of Use: https://www.usestridelab.com/terms
 
 ## Workspace pages
 
-- Assessment: https://usestridelab.com/app
-- Training structure: https://usestridelab.com/app/plan
-- Sport guide: https://usestridelab.com/app/sport-guide
-- Stride Coach: https://usestridelab.com/app/coach
-- Food library: https://usestridelab.com/app/nutrition
-- Progress: https://usestridelab.com/app/progress
-- Athlete profile: https://usestridelab.com/app/profile
+- Assessment: https://www.usestridelab.com/app
+- Training structure: https://www.usestridelab.com/app/plan
+- Sport guide: https://www.usestridelab.com/app/sport-guide
+- Stride Coach: https://www.usestridelab.com/app/coach
+- Food library: https://www.usestridelab.com/app/nutrition
+- Progress: https://www.usestridelab.com/app/progress
+- Athlete profile: https://www.usestridelab.com/app/profile
