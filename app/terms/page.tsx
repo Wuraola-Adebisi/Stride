@@ -28,7 +28,7 @@ export default function TermsPage() {
       <div className="shell"><SiteHeader /></div>
       <article className="shell max-w-[760px] pb-24 pt-10 md:pt-16">
         <h1 className="display text-[44px] sm:text-[64px]">Terms of use</h1>
-        <p className="mt-5 text-sm leading-7 text-muted">Last updated: 16 December 2026</p>
+        <p className="mt-5 text-sm leading-7 text-muted">Last updated: 20 December 2026</p>
         <div className="mt-10 space-y-8 text-sm leading-7 text-muted">
           <section><h2 className="text-lg font-medium text-ink">1. Using Stride</h2><p className="mt-2">Stride, operated by Stride Lab, helps you organise fitness goals, explore training guidance, review nutrition information and keep a record of your activity. By using Stride, you agree to use the service responsibly and in accordance with these terms.</p></section>
           <section><h2 className="text-lg font-medium text-ink">2. Health and exercise safety</h2><p className="mt-2">Stride provides general fitness information, not medical advice, diagnosis or medical clearance. Consider your health, experience and circumstances before exercising. Stop if you experience chest pain, faintness, unusual shortness of breath or significant pain, and seek appropriate medical help. Speak with a qualified healthcare professional if you have an injury, health concern or uncertainty about exercise. Endurance events, combat sports and competition preparation should be guided by qualified, sport-specific professionals.</p></section>
