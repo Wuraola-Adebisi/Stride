@@ -15,15 +15,21 @@ Stride helps people prepare for fitness goals with training structures, sport-sp
 
 ## How the coach and food library work
 
-Stride Coach uses a rules-based guidance engine to select responses using the latest message and available assessment, athlete-profile and training-log context. Coach information is processed by Stride's server and is not sent to an external AI provider.
+Stride Coach runs in three layers:
 
-Food search uses a food catalogue maintained in the application. Nutrition figures are estimates; actual values vary by brand, variety, recipe, preparation and serving size. Food search does not call an external food database.
+1. **Deterministic safety screen.** Every message is checked first for chest or heart symptoms, injury, concussion, disordered eating, self-harm and rapid weight-cut methods. A match returns a fixed reply that points to a qualified professional. No model is called (`lib/coach/safety.ts`).
+2. **Amazon Bedrock model path (optional).** When `BEDROCK_MODEL_ID` and `BEDROCK_REGION` are set, the coach calls the Bedrock Converse API with a scoped system prompt, the person's assessment, profile and recent log as delimited data, an output cap and a 15 second timeout. An Amazon Bedrock Guardrail is applied when `BEDROCK_GUARDRAIL_ID` is set (`lib/coach/bedrock.ts`).
+3. **Rules-based fallback.** With no model configured, or if a model call fails, built-in rules select a response (`lib/coach/rules.ts`).
+
+Each reply is labelled in the UI as AI-assisted, guided or a safety check. The About page, Privacy Notice and `/llms.txt` read `lib/ai-status.ts`, so public copy describes what the deployment actually does and cannot claim AI when it is off.
+
+Food search uses a food catalogue maintained in the application (`lib/foods.ts`). Nutrition figures are estimates; actual values vary by brand, variety, recipe, preparation and serving size. Food search does not call an external food database.
 
 ## Data handling
 
-Assessment, athlete-profile and training-log information is saved in browser local storage. It is not synchronised to a user account or cloud database. When a user sends a coach message, the message and relevant context are sent to Stride's server to select a response. Food search terms are also processed by Stride's server. The coach and food-search routes do not send this information to external AI or food-data providers.
+Assessment, athlete-profile and training-log information is saved in browser local storage. It is not synchronised to a user account or cloud database. When a user sends a coach message, the message and relevant context are sent to Stride's server. If the Bedrock path is enabled they are forwarded to Amazon Bedrock in the configured region; the server does not store conversations. Food search terms are processed by Stride's server only.
 
-Users can edit their profile, delete individual training records, or clear Stride's locally stored data through browser site settings. See the [Privacy Notice](https://usestridelab.com/privacy).
+Users can edit their profile, delete individual training records, or clear Stride's locally stored data through browser site settings. See the [Privacy Notice](https://www.usestridelab.com/privacy).
 
 ## Getting started
 
@@ -45,7 +51,7 @@ npm run typecheck
 npm run build
 ```
 
-No environment variables or external API keys are required for the current coach and food-search functionality.
+No environment variables are required. See `.env.example` for the optional Amazon Bedrock settings.
 
 ## Design system
 
@@ -61,7 +67,7 @@ No environment variables or external API keys are required for the current coach
 - React and TypeScript
 - Tailwind CSS
 - Geist Sans
-- Rules-based coach guidance
+- Amazon Bedrock (optional) with rules-based fallback for the coach
 - Application-managed food catalogue
 
 ## Safety
@@ -72,15 +78,15 @@ Training structures are starting points to review against the user's experience,
 
 ## Operations
 
-The API routes are publicly accessible and currently have no user authentication or durable rate limiting. Add abuse protection and request limits before directing substantial public traffic to the endpoints.
+The API routes are publicly accessible with no user authentication. They have per-IP in-memory rate limits (`lib/rate-limit.ts`) that are per server instance, so on serverless hosting they slow abuse but are not a global cap. Move to a shared store and set an AWS budget alarm on the Bedrock account before directing substantial traffic to the coach.
 
 ## Search and metadata
 
-The canonical domain is [https://usestridelab.com](https://usestridelab.com).
+The canonical domain is [https://www.usestridelab.com](https://www.usestridelab.com).
 
 - `/robots.txt` allows public crawling and blocks API routes.
-- `/sitemap.xml` lists the homepage, privacy notice and terms.
-- `/llms.txt` describes the product and links to its public pages.
+- `/sitemap.xml` lists the homepage, about page, privacy notice and terms.
+- `/llms.txt` is generated from the live AI configuration and links to the public pages.
 - Public pages have route-specific metadata and canonical URLs.
 - The interactive `/app/*` workspace is marked `noindex, nofollow`.
 - The root layout publishes Organization, WebSite and SoftwareApplication structured data.

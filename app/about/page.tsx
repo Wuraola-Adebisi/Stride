@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { getAiStatus } from "@/lib/ai-status";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "About Stride Lab",
@@ -23,6 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const ai = getAiStatus();
   return (
     <main className="min-h-screen">
       <div className="shell"><SiteHeader /></div>
@@ -49,7 +53,7 @@ export default function AboutPage() {
             <li><strong className="text-ink">Assessment:</strong> people provide their goal, experience, available training time and readiness information.</li>
             <li><strong className="text-ink">Training structure:</strong> Stride uses those answers to create a starting weekly structure.</li>
             <li><strong className="text-ink">Sport guides:</strong> people can explore preparation considerations for running, triathlon, combat sports, strength and general sports performance.</li>
-            <li><strong className="text-ink">Stride Coach:</strong> a rules-based guidance feature helps with general questions about training structure, nutrition, recovery and routines.</li>
+            <li><strong className="text-ink">Stride Coach:</strong> {ai.modelEnabled ? "answers general questions about training structure, nutrition, recovery and routines, using a foundation model on Amazon Bedrock behind fixed safety checks." : "a rules-based guidance feature helps with general questions about training structure, nutrition, recovery and routines."}</li>
             <li><strong className="text-ink">Food library:</strong> a built-in catalogue provides estimated nutrition information for listed foods and servings.</li>
             <li><strong className="text-ink">Progress:</strong> people can record sessions and review basic weekly activity summaries.</li>
           </ul>
@@ -57,12 +61,25 @@ export default function AboutPage() {
 
         <section className="mt-12 border-t border-line pt-8">
           <h2 className="display text-3xl sm:text-4xl">Our approach to AI</h2>
-          <p className="mt-5 text-base leading-8 text-muted">
-            The current Stride Coach uses rules-based application logic. It is not currently connected to an external large language model, does not use model inference and does not watch or analyse a person’s movement.
-          </p>
-          <p className="mt-4 text-base leading-8 text-muted">
-            Stride Lab plans to evaluate managed foundation-model services, including Amazon Bedrock, for a future context-aware coaching experience. This is planned work, not a feature currently deployed. Any future AI guidance will need clear safety boundaries and evaluation appropriate to fitness use.
-          </p>
+          {ai.modelEnabled ? (
+            <>
+              <p className="mt-5 text-base leading-8 text-muted">
+                Stride Coach uses a foundation model through Amazon Bedrock{ai.region ? ` in the ${ai.region} region` : ""}. Every message passes a fixed safety screen first. Messages about chest pain, fainting, injury, disordered eating, self-harm or rapid weight cuts get a fixed reply that points to a qualified professional, and the model is not called. For other messages, the model receives the person&apos;s question, their assessment and profile, and their recent training log, with instructions to give general fitness information only{ai.guardrailEnabled ? ", with an Amazon Bedrock Guardrail applied to its input and output" : ""}.
+              </p>
+              <p className="mt-4 text-base leading-8 text-muted">
+                If the model is unavailable, Stride falls back to its built-in rules-based guidance. Every coach reply is labelled as AI-assisted, guided or a safety check. Stride does not use this information to train models, and does not use computer vision or movement analysis.
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="mt-5 text-base leading-8 text-muted">
+                The current Stride Coach uses rules-based application logic behind fixed safety checks. It is not connected to an external large language model, does not use model inference and does not watch or analyse a person&apos;s movement.
+              </p>
+              <p className="mt-4 text-base leading-8 text-muted">
+                The application already includes an Amazon Bedrock integration that can be switched on by configuration. It is not enabled in this deployment, so no coach messages are sent to a model provider.
+              </p>
+            </>
+          )}
         </section>
 
         <section className="mt-12 border-t border-line pt-8">

@@ -10,7 +10,9 @@ import type { TrainingEntry } from "@/lib/progress";
 import { PROGRESS_STORAGE_KEY } from "@/lib/progress";
 import { ATHLETE_PROFILE_KEY, type AthleteProfile } from "@/lib/profile";
 
-type Message = { role: "user" | "model"; content: string };
+type Message = { role: "user" | "model"; content: string; mode?: "model" | "guided" | "safety" };
+
+const modeLabel = { model: "AI-assisted, general information", guided: "Guided response", safety: "Safety check" } as const;
 
 const suggestions = [
   "How should I structure my first month?",
@@ -60,11 +62,11 @@ export default function CoachPage() {
       const response = await fetch("/api/coach", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: nextMessages.slice(-12), assessment, progress, profile: athleteProfile }),
+        body: JSON.stringify({ messages: nextMessages.slice(-12).map(({ role, content }) => ({ role, content })), assessment, progress, profile: athleteProfile }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "The coach could not respond.");
-      setMessages((current) => [...current, { role: "model", content: result.answer }]);
+      setMessages((current) => [...current, { role: "model", content: result.answer, mode: result.mode }]);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Something went wrong. Try again.");
     } finally {
@@ -80,7 +82,7 @@ export default function CoachPage() {
         <section className="flex min-h-[600px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:min-h-[680px] flex-col overflow-hidden rounded-panel border border-line bg-surface shadow-panel">
           <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-7"><div className="flex items-center gap-3"><LogoMark className="h-10 w-10 shrink-0"/><div><p className="text-sm font-medium">Stride Coach</p><p className="mt-0.5 text-sm text-faint">Training · Nutrition · Preparation</p></div></div><span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1.5 text-sm font-medium text-brand"><span className="h-1.5 w-1.5 rounded-full bg-brand"/> Training support</span></div>
           <div className="flex-1 space-y-5 overflow-y-auto p-5 sm:p-7">
-            {messages.map((message,index)=><div key={index} className={`flex ${message.role==="user" ? "justify-end" : "justify-start"}`}><div className={`max-w-[88%] rounded-card px-4 py-3.5 text-[15px] leading-6 ${message.role==="user" ? "rounded-br-sm bg-brand text-white" : "rounded-bl-sm bg-sunken text-ink"}`}>{message.content.split("\n").map((line,i)=><p key={i} className={i ? "mt-2" : ""}>{line}</p>)}</div></div>)}
+            {messages.map((message,index)=><div key={index} className={`flex ${message.role==="user" ? "justify-end" : "justify-start"}`}><div className={`max-w-[88%] rounded-card px-4 py-3.5 text-[15px] leading-6 ${message.role==="user" ? "rounded-br-sm bg-brand text-white" : "rounded-bl-sm bg-sunken text-ink"}`}>{message.content.split("\n").map((line,i)=><p key={i} className={i ? "mt-2" : ""}>{line}</p>)}{message.role==="model" && message.mode && <p className="mt-2 text-xs text-faint">{modeLabel[message.mode]}</p>}</div></div>)}
             {loading && <div className="flex justify-start"><div className="flex items-center gap-2 rounded-card bg-sunken px-4 py-3 text-sm text-muted"><LoaderCircle size={15} className="animate-spin"/> Finding the right guidance…</div></div>}
             {error && <div className="rounded-field border border-caution-line bg-caution-soft p-4 text-sm leading-5 text-caution">{error}<button type="button" onClick={()=>send(undefined,messages[messages.length-1]?.content)} className="ml-2 font-medium underline">Try again</button></div>}
             {messages.length===1 && <div className="pt-2"><p className="mb-3 text-sm font-medium text-faint">A few places to start</p><div className="flex flex-wrap gap-2">{suggestions.map((item)=><button type="button" key={item} onClick={()=>send(undefined,item)} className="min-h-11 rounded-full border border-line px-4 py-2 text-left text-sm text-muted transition hover:border-field hover:bg-sunken">{item}</button>)}</div></div>}
